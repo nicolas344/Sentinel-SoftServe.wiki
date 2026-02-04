@@ -16,3 +16,14 @@ scope, architecture, and initial interface design.
 -  [Product Definition](https://github.com/nicolas344/Sentinel-SoftServer/wiki/Product-definition)
 -  [Architecture Design](https://github.com/nicolas344/Sentinel-SoftServer/wiki/Architecture-Design)
 -  [Interface Design](https://github.com/nicolas344/Sentinel-SoftServer/wiki/Interface-design)
+
+---
+## Team Members
+
+- **Nicolas Rico Montesino** — [nicolas344](https://github.com/nicolas344)
+- **Santiago Alvares Diaz** — [sxntiagoad](https://github.com/sxntiagoad)
+- **Jacobo Montes Castaño** — [jacoEafit](https://github.com/jacoEafit)
+- **Nicol Franchesca Garcia Tabares** — [nfgarciat](https://github.com/nfgarciat)
+- **Thomas Osorio Zambrano** — [thomaszambrano](https://github.com/thomaszambrano)
+- **Alejandro Rendon Correa** — [arendonc2](https://github.com/arendonc2)
+
