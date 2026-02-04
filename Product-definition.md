@@ -1,5 +1,3 @@
-# Project Documentation
-
 ## Table of Contents
 - [1. Project Overview](#1-project-overview)
   - [1.1 Problem Description and Software Solution](#11-problem-description-and-software-solution)
