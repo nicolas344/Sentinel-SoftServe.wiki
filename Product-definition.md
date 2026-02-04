@@ -22,6 +22,7 @@
 ### 1.2 Project Personas and Roles
 | Name                           | GitHub Profile | Email                     | Role |
 |--------------------------------|----------------|---------------------------|------|
+| Leon Daniel Jaramillo Ramirez  | [leonjaramillo](https://github.com/leonjaramillo) | ljaram@softserveinc.com | Product Owner |
 | Nicolas Rico Montesino         | [nicolas344](https://github.com/nicolas344) | nricom@eafit.edu.co | — |
 | Santiago Alvares Diaz          | [sxntiagoad](https://github.com/sxntiagoad) | salvarezd3@eafit.edu.co | — |
 | Jacobo Montes Castaño          | [jacoEafit](https://github.com/jacoEafit) | jmontesca@eafit.edu.co | — |
