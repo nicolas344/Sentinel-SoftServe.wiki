@@ -18,6 +18,17 @@
 ## 1. Project Overview
 
 ### 1.1 Problem Description and Software Solution
+The company Softserve presented us with the challenge of DevOps Incident Triage Copilot.
+
+DevOps and SRE teams face an operational efficiency crisis in incident management that directly impacts service availability and organizational costs.
+
+The average time to identify the root cause of an incident (MTTR - Mean Time To Resolution) is **28-35 minutes** according to Datadog (2024), while the average total resolution time reaches **3.8 hours** for critical incidents according to Atlassian (2024). Even more concerning, FireHydrant (2023) reports that **43% of this time** is spent on repetitive and mechanical tasks: manually reviewing logs, correlating metrics between different tools, and searching for documentation.
+
+The economic impact is considerable. Gartner (2024) estimates that the average cost of downtime is **$5,600 USD per minute** ($336,000/hour) for business-critical applications. For a team that handles 30-40 incidents per month with an MTTR of 35 minutes, this represents potential losses in the millions.
+
+**Sentinel** is an AI-powered intelligent co-pilot that automates the entire process of triaging and resolving DevOps incidents through direct integration with infrastructure and observability tools.
+
+The system presents all this information in a **real-time React dashboard**, where engineers can view the agent's reasoning, the evidence collected, the incident timeline, and approve or reject proposed actions. It is not a simple chat where errors are copied, but an integrated platform that acts like a senior SRE working 24/7.
 
 ### 1.2 Project Personas and Roles
 | Name                           | GitHub Profile | Email                     | Role |
