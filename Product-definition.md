@@ -77,7 +77,7 @@ Comparison to our Project: While PagerDuty excels at alerting, our project focus
 
 
 
-*2. Shoreline.io
+* 2. Shoreline.io
 Shoreline specializes in "Incident Automation." It aims to turn manual runbooks into interactive, automated workflows.
 
 Similar Functionalities: Their "AI Handbook" uses RAG (Retrieval-Augmented Generation) to allow engineers to query their own documentation using natural language.
