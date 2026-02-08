@@ -17,7 +17,7 @@
 ## 4. Component Description
 
 ## 5. System Component Diagram
-componentDiagram
+`componentDiagram
     %% User Interface Layer
     node "Frontend" {
         [React Dashboard] <<UI>>
@@ -47,4 +47,4 @@ componentDiagram
     [LangGraph Engine] --> [ChromaDB] : RAG Query (Runbooks)
     [LangGraph Engine] --> [Langfuse] : Observability Traces
     [API Gateway] <-- [LangGraph Engine] : Final Diagnosis
-    [React Dashboard] <-- [API Gateway] : Display Fix Suggestions
+    [React Dashboard] <-- [API Gateway] : Display Fix Suggestions`
