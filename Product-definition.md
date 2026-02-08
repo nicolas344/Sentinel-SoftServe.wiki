@@ -49,6 +49,9 @@ The system presents all this information in a **real-time React dashboard**, whe
 * DevOps / Platform Engineers: DevOps engineers focus on long-term system reliability. They use Sentinel to analyze incident history, improve observability and runbooks, and prevent recurring issues.
 
 
+<img width="2171" height="1841" alt="image" src="https://github.com/user-attachments/assets/d2bbe6d1-d995-47ba-b559-fbe86e43d07c" />
+
+
 
 ### 1.4 Integration Process Description
 
