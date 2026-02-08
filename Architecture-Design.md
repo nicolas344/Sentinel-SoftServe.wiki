@@ -17,34 +17,58 @@
 ## 4. Component Description
 
 ## 5. System Component Diagram
-`componentDiagram
-    %% User Interface Layer
-    node "Frontend" {
-        [React Dashboard] <<UI>>
-    }
+```mermaid
+graph TD
+    subgraph Frontend_Layer
+        UI[React Dashboard]
+    end
 
-    %% Logic and Orchestration Layer
-    node "Backend (FastAPI)" {
-        [API Gateway] <<REST>>
-        [LangGraph Engine] <<Orchestrator>>
-    }
+    subgraph Backend_Orchestration
+        API[API Gateway]
+        LG[LangGraph Engine]
+    end
 
-    %% AI and Knowledge Layer
-    node "AI & Data Layer" {
-        [Gemini 2.5 Flash-Lite] <<LLM>>
-        [ChromaDB] <<Vector Database>>
-    }
+    subgraph AI_Knowledge
+        LLM[Gemini 2.5 Flash-Lite]
+        DB[ChromaDB]
+    end
 
-    %% External & Monitoring
-    node "Observability" {
-        [Langfuse] <<Traces & Logs>>
-    }
+    subgraph Monitoring
+        LF[Langfuse]
+    end
 
-    %% Connections
-    [React Dashboard] --> [API Gateway] : Submit Error Logs
-    [API Gateway] --> [LangGraph Engine] : Trigger Triage Workflow
-    [LangGraph Engine] --> [Gemini 2.5 Flash-Lite] : Reasoning Requests
-    [LangGraph Engine] --> [ChromaDB] : RAG Query (Runbooks)
-    [LangGraph Engine] --> [Langfuse] : Observability Traces
-    [API Gateway] <-- [LangGraph Engine] : Final Diagnosis
-    [React Dashboard] <-- [API Gateway] : Display Fix Suggestions`
+    UI --> API
+    API --> LG
+    LG <--> LLM
+    LG <--> DB
+    LG --> LF
+    LG --> API
+    API --> UI
+
+
+```
+
+
+###Technical Description of Components
+
+The architecture follows a decoupled, service-oriented design to ensure scalability and reliability in DevOps environments. Each layer plays a critical role in the automated triage lifecycle:
+
+A. User Interface Layer (React)
+The frontend is built using React, providing a high-performance, reactive dashboard. It serves as the primary interface for system engineers to submit unstructured log data and visualize the agent’s multi-stage reasoning process, ensuring transparency in automated decision-making.
+
+B. Orchestration & Logic Layer (FastAPI & LangGraph)
+This layer acts as the system's "nervous system":
+
+FastAPI: Managed as the backend gateway, it provides asynchronous endpoints to handle concurrent triage requests with low latency.
+
+LangGraph: Unlike linear pipelines, LangGraph enables a stateful, cyclic workflow. It manages the AgentState, allowing the system to maintain context as it transitions between classification, research, and resolution nodes.
+
+C. AI & Knowledge Layer (Gemini 2.5 Flash-Lite & ChromaDB)
+This core component handles the cognitive load of the system:
+
+Gemini 2.5 Flash-Lite: Selected for its optimal balance between inference speed and technical reasoning. It interprets complex stack traces and generates human-readable remediation steps.
+
+ChromaDB: A high-performance vector database that facilitates Retrieval-Augmented Generation (RAG). It stores vectorized runbooks, ensuring that the agent's suggestions are grounded in validated organizational knowledge rather than general model training.
+
+D. Observability & Monitoring (Langfuse)
+To maintain "Production-Grade" standards, Langfuse provides a full observability suite. It captures execution traces for every node in the graph, allowing developers to monitor model latency, token usage, and the accuracy of the "Chain of Thought" (CoT) for auditing purposes.
