@@ -64,7 +64,11 @@ The system presents all this information in a **real-time React dashboard**, whe
 ### 2.1 Functional Requirements
 
 ### 2.2 Competitive Analysis
+* Competitive Analysis: AI-Driven DevOps Incident Triage
+As part of the architectural design for our Agentic DevOps Incident Triage Copilot, I have conducted a competitive analysis of three industry-leading solutions. This benchmark allows us to position our project within the AIOps ecosystem, justifying our choice of LangGraph, Gemini, and ChromaDB.
 
+
+*
 ---
 
 ## 3. User Story Mapping and Product Backlog
