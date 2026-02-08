@@ -64,12 +64,34 @@ The system presents all this information in a **real-time React dashboard**, whe
 ### 2.1 Functional Requirements
 
 ### 2.2 Competitive Analysis
-* Competitive Analysis: AI-Driven DevOps Incident Triage
+### Competitive Analysis: AI-Driven DevOps Incident Triage
 As part of the architectural design for our Agentic DevOps Incident Triage Copilot, I have conducted a competitive analysis of three industry-leading solutions. This benchmark allows us to position our project within the AIOps ecosystem, justifying our choice of LangGraph, Gemini, and ChromaDB.
 
 
-*
----
+* 1. PagerDuty (AIOps Features)
+PagerDuty is the industry standard for incident response. Their platform leverages machine learning to reduce noise and provide "Event Intelligence."
+
+Similar Functionalities: Automated incident classification, noise reduction, and "Past Incidents" context to help responders understand previous similar failures.
+
+Comparison to our Project: While PagerDuty excels at alerting, our project focuses more on the autonomous reasoning layer. We are using LangGraph to build a specific diagnostic flow that mimics a Senior Engineer's decision-making process, rather than just aggregating events.
+
+
+
+*2. Shoreline.io
+Shoreline specializes in "Incident Automation." It aims to turn manual runbooks into interactive, automated workflows.
+
+Similar Functionalities: Their "AI Handbook" uses RAG (Retrieval-Augmented Generation) to allow engineers to query their own documentation using natural language.
+
+Comparison to our Project: Shoreline is highly focused on executing remediation scripts. Our approach with ChromaDB mirrors their RAG strategy but adds a layer of flexibility by being model-agnostic (Gemini 2.5 Flash-Lite) and deployable via Docker Compose for local or private environments.
+
+
+* 3. Kubiya.ai
+Kubiya is an agentic platform that provides a "Virtual Assistant for DevOps." It integrates with Slack to help developers perform self-service operations.
+
+Similar Functionalities: It uses an agentic framework to understand intent, call tools, and retrieve information from technical documentation.
+
+Comparison to our Project: Kubiya is a SaaS (Software as a Service) product. Our project provides a customizable framework where we can define the exact graph of nodes and conditional edges. This level of granular control over the "Triage Logic" is the core value proposition of our university project.
+
 
 ## 3. User Story Mapping and Product Backlog
 
