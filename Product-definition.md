@@ -44,6 +44,11 @@ The system presents all this information in a **real-time React dashboard**, whe
 
 
 ### 1.3 Target Audience and Context
+* On-call Engineers: On-call engineers handle production incidents in real time. They use Sentinel to investigate alerts, review evidence and recommendations, and approve or reject proposed actions to resolve incidents efficiently.
+
+* DevOps / Platform Engineers: DevOps engineers focus on long-term system reliability. They use Sentinel to analyze incident history, improve observability and runbooks, and prevent recurring issues.
+
+
 
 ### 1.4 Integration Process Description
 
