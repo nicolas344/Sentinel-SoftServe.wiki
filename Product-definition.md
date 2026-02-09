@@ -46,7 +46,7 @@ All information is presented through a real-time React-based dashboard, where en
 
 
 ### 1.3 Target Audience and Context
-DevOps / Platform Engineers: DevOps engineers are responsible for both responding to production incidents and improving system reliability over time. They use Sentinel to manage incidents triggered by alerts, investigate root causes by reviewing metrics and logs, and monitor the incident timeline through a real-time dashboard.
+**DevOps / Platform Engineers**: DevOps engineers are responsible for both responding to production incidents and improving system reliability over time. They use Sentinel to manage incidents triggered by alerts, investigate root causes by reviewing metrics and logs, and monitor the incident timeline through a real-time dashboard.
 
 Additionally, DevOps engineers review the agent’s reasoning and collected evidence, and approve or reject the actions proposed by Sentinel to ensure safe and effective incident resolution. After incidents are resolved, they analyze historical data and recurring issues to improve observability, update runbooks, and reduce the likelihood of future incidents.
 
