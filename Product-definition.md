@@ -89,6 +89,12 @@ FR-20 | The system must notify the user when a critical incident is detected or 
 FR-21 | The system must allow the user to interact with the agent to perform queries about the incident.
 FR-22 | The system must allow exporting relevant incident information for external analysis or auditing.
 
+For the elicitation of the functional requirements described above, the team held several in-class meetings to discuss and define the expected behavior of the system. During these sessions, we collaboratively explored what features and capabilities the system should provide, based on the project description and the problem context.
+
+We conducted a brainstorming process where each team member proposed ideas related to the functionality of the system. These ideas were discussed collectively, evaluated in terms of feasibility and relevance, and refined through group consensus. Only the ideas that aligned with the project objectives and were agreed upon by the team were selected and documented as functional requirements.
+
+<img width="1500" height="2100" alt="image" src="https://github.com/user-attachments/assets/ffcb9093-183a-414f-97d5-d855ce4b372f" />
+
 ### 2.2 Competitive Analysis
 ### Competitive Analysis: AI-Driven DevOps Incident Triage
 As part of the architectural design for our Agentic DevOps Incident Triage Copilot, I have conducted a competitive analysis of three industry-leading solutions. This benchmark allows us to position our project within the AIOps ecosystem, justifying our choice of LangGraph, Gemini, and ChromaDB.
