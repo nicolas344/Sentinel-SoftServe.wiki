@@ -93,7 +93,7 @@ For the elicitation of the functional requirements described above, the team hel
 
 We conducted a brainstorming process where each team member proposed ideas related to the functionality of the system. These ideas were discussed collectively, evaluated in terms of feasibility and relevance, and refined through group consensus. Only the ideas that aligned with the project objectives and were agreed upon by the team were selected and documented as functional requirements.
 
-<img width="900" height="7## 00" alt="image" src="https://github.com/user-attachments/assets/ffcb9093-183a-414f-97d5-d855ce4b372f" />
+<img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/ffcb9093-183a-414f-97d5-d855ce4b372f" />
 
 ### 2.2 Competitive Analysis
 ### Competitive Analysis: AI-Driven DevOps Incident Triage
