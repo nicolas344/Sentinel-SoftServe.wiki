@@ -64,6 +64,30 @@ All information is presented through a real-time React-based dashboard, where en
 ## 2. Needs Assessment
 
 ### 2.1 Functional Requirements
+Id| Description
+-- | --
+FR-01 | The system must automatically create an incident when an anomalous event is detected in the execution of a service.
+FR-02 | The system must represent each incident as a single entity that centralizes its status, context, evidence, decisions, and actions.
+FR-03 | The system must allow visualization of the current incident status, including its phase (Lab), severity, and priority.
+FR-04 | The system must allow querying past incidents with their full information for subsequent analysis.
+FR-05 | The system must manage the incident's progress through the defined Labs, ensuring a controlled sequential flow.
+FR-06 | During the Alert Intake Lab, the system must automatically classify the incident by severity, priority, and technical context.
+FR-07 | During the Investigation Lab, the system must collect relevant evidence of the incident, including logs, metrics, and events.
+FR-08 | During the Decision & Planning Lab, the system must analyze the evidence and propose one or more resolution actions.
+FR-09 | During the Action & Verification Lab, the system must allow executing or simulating actions and validating their impact before marking the incident as resolved.
+FR-10 | During the Post-Incident Lab, the system must generate a final analysis of the incident, including a timeline and root cause analysis (RCA).
+FR-11 | The system must associate one or more technical contexts with each incident to organize the analysis.
+FR-12 | The system must activate only the relevant specialized agents based on the incident's contexts.
+FR-13 | The system must coordinate the interaction between specialized agents through an orchestrator agent.
+FR-14 | The system must maintain the incident analysis state throughout its entire lifecycle.
+FR-15 | The system must allow visualization of the reasoning followed by the agents during the incident analysis.
+FR-16 | The system must consult runbooks, documentation, and previous cases to support decision-making.
+FR-17 | The system must record learnings derived from resolved incidents to improve future analyses.
+FR-18 | The system must allow searching for previously recorded similar incidents.
+FR-19 | The system must provide a centralized view of incidents without exposing internal complexity.
+FR-20 | The system must notify the user when a critical incident is detected or changes its status.
+FR-21 | The system must allow the user to interact with the agent to perform queries about the incident.
+FR-22 | The system must allow exporting relevant incident information for external analysis or auditing.
 
 ### 2.2 Competitive Analysis
 ### Competitive Analysis: AI-Driven DevOps Incident Triage
