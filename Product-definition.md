@@ -4,10 +4,6 @@
   - [1.2 Project Personas and Roles](#12-project-personas-and-roles)
   - [1.3 Target Audience and Context](#13-target-audience-and-context)
   - [1.4 Integration Process Description](#14-integration-process-description)
-
-The system is designed for a single user type: the DevOps Engineer, who interacts with the platform to manage incidents in a structured and assisted manner. The user flow begins when an incident is received or selected and continues seamlessly through the different system Labs: Alert Intake, Investigation, Decision & Planning, Action & Verification, and Post-Incident. Throughout each Lab, the user remains in control while being supported by a set of domain-specific DevOps agents, coordinated through contextual isolation that separates information by sector (Cloud, CI/CD, Observability, Security, etc.). This approach ensures a smooth and uninterrupted experience, allowing incidents to progress end-to-end within a single, coherent workflow.
-
-![Sentinel UserFlow (1)](https://github.com/user-attachments/assets/9ba231c2-e784-404f-bcb7-041b363e2126)
   - [1.5 Glossary of Terms](#15-glossary-of-terms)
 - [2. Needs Assessment](#2-needs-assessment)
   - [2.1 Functional Requirements](#21-functional-requirements)
@@ -56,11 +52,10 @@ Additionally, DevOps engineers review the agent’s reasoning and collected evid
 
 ![Sentinel-Diagrama de contexto](https://github.com/user-attachments/assets/154d8bc8-b902-4ca2-ae0d-e1aaf21cb0f6)
 
-
-
-
-
 ### 1.4 Integration Process Description
+The system is designed for a single user type: the DevOps Engineer, who interacts with the platform to manage incidents in a structured and assisted manner. The user flow begins when an incident is received or selected and continues seamlessly through the different system Labs: Alert Intake, Investigation, Decision & Planning, Action & Verification, and Post-Incident. Throughout each Lab, the user remains in control while being supported by a set of domain-specific DevOps agents, coordinated through contextual isolation that separates information by sector (Cloud, CI/CD, Observability, Security, etc.). This approach ensures a smooth and uninterrupted experience, allowing incidents to progress end-to-end within a single, coherent workflow.
+
+![Sentinel UserFlow (1)](https://github.com/user-attachments/assets/9ba231c2-e784-404f-bcb7-041b363e2126)
 
 ### 1.5 Glossary of Terms
 | Término | Definición |
@@ -108,7 +103,11 @@ For the elicitation of the functional requirements described above, the team hel
 
 We conducted a brainstorming process where each team member proposed ideas related to the functionality of the system. These ideas were discussed collectively, evaluated in terms of feasibility and relevance, and refined through group consensus. Only the ideas that aligned with the project objectives and were agreed upon by the team were selected and documented as functional requirements.
 
-<img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/ffcb9093-183a-414f-97d5-d855ce4b372f" />
+<img 
+   alt="image" src="https://github.com/user-attachments/assets/ffcb9093-183a-414f-97d5-d855ce4b372f"
+  style="max-width: 100px; width: 100%; height: auto;"
+/>
+
 
 ### 2.2 Competitive Analysis
 As part of the architectural design for our Agentic DevOps Incident Triage Copilot, we conducted a competitive analysis of three industry-leading solutions. This benchmark allows us to position our project within the AIOps ecosystem, justifying our choice of LangGraph, Gemini, and ChromaDB.
