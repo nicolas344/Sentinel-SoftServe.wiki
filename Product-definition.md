@@ -100,15 +100,19 @@ We conducted a brainstorming process where each team member proposed ideas relat
 ### Competitive Analysis: AI-Driven DevOps Incident Triage
 As part of the architectural design for our Agentic DevOps Incident Triage Copilot, I have conducted a competitive analysis of three industry-leading solutions. This benchmark allows us to position our project within the AIOps ecosystem, justifying our choice of LangGraph, Gemini, and ChromaDB.
 
+### 1. PagerDuty (AIOps Features)
+Access link: [PagerDuty](https://www.pagerduty.com/)
 
-* 1. PagerDuty (AIOps Features)
 PagerDuty is the industry standard for incident response. Their platform leverages machine learning to reduce noise and provide "Event Intelligence."
 
 Similar Functionalities: Automated incident classification, noise reduction, and "Past Incidents" context to help responders understand previous similar failures.
 
 Comparison to our Project: While PagerDuty excels at alerting, our project focuses more on the autonomous reasoning layer. We are using LangGraph to build a specific diagnostic flow that mimics a Senior Engineer's decision-making process, rather than just aggregating events.
 
-
+<img
+  src="https://github.com/user-attachments/assets/caedb25a-cede-4bfd-bd4e-da8810bae548"
+  style="max-width: 100px; width: 100%; height: auto;"
+/>
 
 * 2. Shoreline.io
 Shoreline specializes in "Incident Automation." It aims to turn manual runbooks into interactive, automated workflows.
