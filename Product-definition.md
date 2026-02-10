@@ -114,7 +114,9 @@ Comparison to our Project: While PagerDuty excels at alerting, our project focus
   style="max-width: 100px; width: 100%; height: auto;"
 />
 
-* 2. Shoreline.io
+### 2. Shoreline.io
+Access link: [text](url)
+
 Shoreline specializes in "Incident Automation." It aims to turn manual runbooks into interactive, automated workflows.
 
 Similar Functionalities: Their "AI Handbook" uses RAG (Retrieval-Augmented Generation) to allow engineers to query their own documentation using natural language.
@@ -122,12 +124,19 @@ Similar Functionalities: Their "AI Handbook" uses RAG (Retrieval-Augmented Gener
 Comparison to our Project: Shoreline is highly focused on executing remediation scripts. Our approach with ChromaDB mirrors their RAG strategy but adds a layer of flexibility by being model-agnostic (Gemini 2.5 Flash-Lite) and deployable via Docker Compose for local or private environments.
 
 
-* 3. Kubiya.ai
+### 3. Kubiya.ai
+Access link: [Kubiya.ai](https://www.kubiya.ai/)
+
 Kubiya is an agentic platform that provides a "Virtual Assistant for DevOps." It integrates with Slack to help developers perform self-service operations.
 
 Similar Functionalities: It uses an agentic framework to understand intent, call tools, and retrieve information from technical documentation.
 
 Comparison to our Project: Kubiya is a SaaS (Software as a Service) product. Our project provides a customizable framework where we can define the exact graph of nodes and conditional edges. This level of granular control over the "Triage Logic" is the core value proposition of our university project.
+
+<img 
+  src="https://github.com/user-attachments/assets/7fd4d46f-42d0-418b-bb52-32474ee208b2" 
+  style="max-width: 100px; width: 100%; height: auto;"
+/>
 
 
 ## 3. User Story Mapping and Product Backlog
