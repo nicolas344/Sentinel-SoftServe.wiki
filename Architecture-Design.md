@@ -13,7 +13,7 @@
 ## 2. System Dimensions and Non-Functional Requirements
 
 ## 3. Domain Modeling
-
+<img width="1270" height="767" alt="SENTINEL DIAG (1)" src="https://github.com/user-attachments/assets/725e9303-3eca-4cc0-86e5-0e15a067a526" />
 ## 4. Component Description
 
 ## 5. System Component Diagram
