@@ -69,7 +69,8 @@ The system is designed for a single user type: the DevOps Engineer, who interact
 | Embeddings | Numerical representations of data (such as text) that enable semantic similarity search. |
 | Observability | The ability to understand the internal state of a system by analyzing metrics, logs, and traces to detect and diagnose issues. |
 | Domain-Specific Agents | Specialized AI agents focused on specific technical domains (e.g., Cloud, CI/CD, Observability, Security) that assist users during incident management. |
-
+| Incident | An unplanned event that degrades or interrupts a system’s normal operation and requires action to restore service. |
+| Lab | The current working phase of an incident. |
 ---
 
 ## 2. Needs Assessment
