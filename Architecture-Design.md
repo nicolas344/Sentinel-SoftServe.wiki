@@ -53,7 +53,7 @@ graph TD
 ```
 
 
-****Technical Description of Components
+### Technical Description of Components
 
 The architecture follows a decoupled, service-oriented design to ensure scalability and reliability in DevOps environments. Each layer plays a critical role in the automated triage lifecycle:
 
