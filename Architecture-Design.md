@@ -95,7 +95,7 @@ graph TD
     end
 
     subgraph Monitoring
-        LF[langSmith]
+        LF[LangSmith]
     end
 
     UI --> API
