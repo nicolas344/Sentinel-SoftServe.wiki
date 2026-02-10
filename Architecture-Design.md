@@ -20,11 +20,11 @@ The SENTINEL domain model defines the core entities and relationships for intell
 
 ## 4. Component Description
 
-****Technical Description of Components
+**Technical Description of Components**
 
 The architecture follows a decoupled, service-oriented design to ensure scalability and reliability in DevOps environments. Each layer plays a critical role in the automated triage lifecycle:
 
-A. User Interface Layer (React)
+**A. User Interface Layer (React)**
 
 The frontend is built using React, providing a high-performance, reactive dashboard. It serves as the primary interface for DevOps engineers to submit unstructured log data and visualize the agent’s multi-stage reasoning process, ensuring transparency in automated decision-making.
 
@@ -38,7 +38,7 @@ This layer allows DevOps engineers to:
 
 The frontend communicates exclusively with the backend through the API Gateway, ensuring a clean separation between presentation logic and system orchestration.
 
-B. Orchestration & Logic Layer (FastAPI & LangGraph)
+**B. Orchestration & Logic Layer (FastAPI & LangGraph)**
 
 This layer acts as the system's "nervous system", responsible for managing workflows, state, and communication between components.
 
@@ -46,7 +46,7 @@ FastAPI: Managed as the backend gateway, it provides asynchronous endpoints to h
 
 LangGraph: Unlike linear pipelines, LangGraph enables a stateful, cyclic workflow. It manages the AgentState, allowing the system to maintain context as it transitions between classification, research, and resolution nodes. This engine coordinates calls to AI models, knowledge sources, and monitoring tools, ensuring that each step of the incident resolution process is executed in the correct order and context.
 
-C. AI & Knowledge Layer (Gemini 2.5 Flash-Lite & ChromaDB)
+**C. AI & Knowledge Layer (Gemini 2.5 Flash-Lite & ChromaDB)**
 
 The AI & Knowledge Layer provides the cognitive capabilities required for automated reasoning and informed decision-making:
 
@@ -56,11 +56,11 @@ ChromaDB: A high-performance vector database that facilitates Retrieval-Augmente
 
 This layer ensures that Sentinel’s recommendations are both intelligent and contextually accurate.
 
-D. Observability & Monitoring (Langfuse)
+**D. Observability & Monitoring (Langfuse)**
 
 To maintain "Production-Grade" standards, Langfuse provides a full observability suite. It captures execution traces for every node in the graph, allowing developers to monitor model latency, token usage, and the accuracy of the "Chain of Thought" (CoT) for auditing purposes.
 
-E. Architectural Summary
+**E. Architectural Summary**
 
 In summary, Sentinel’s component-based architecture ensures:
 
