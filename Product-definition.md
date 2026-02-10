@@ -4,8 +4,10 @@
   - [1.2 Project Personas and Roles](#12-project-personas-and-roles)
   - [1.3 Target Audience and Context](#13-target-audience-and-context)
   - [1.4 Integration Process Description](#14-integration-process-description)
-![Sentinel UserFlow (1)](https://github.com/user-attachments/assets/9ba231c2-e784-404f-bcb7-041b363e2126)
+
 The system is designed for a single user type: the DevOps Engineer, who interacts with the platform to manage incidents in a structured and assisted manner. The user flow begins when an incident is received or selected and continues seamlessly through the different system Labs: Alert Intake, Investigation, Decision & Planning, Action & Verification, and Post-Incident. Throughout each Lab, the user remains in control while being supported by a set of domain-specific DevOps agents, coordinated through contextual isolation that separates information by sector (Cloud, CI/CD, Observability, Security, etc.). This approach ensures a smooth and uninterrupted experience, allowing incidents to progress end-to-end within a single, coherent workflow.
+
+![Sentinel UserFlow (1)](https://github.com/user-attachments/assets/9ba231c2-e784-404f-bcb7-041b363e2126)
   - [1.5 Glossary of Terms](#15-glossary-of-terms)
 - [2. Needs Assessment](#2-needs-assessment)
   - [2.1 Functional Requirements](#21-functional-requirements)
