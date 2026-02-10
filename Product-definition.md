@@ -58,16 +58,17 @@ The system is designed for a single user type: the DevOps Engineer, who interact
 ![Sentinel UserFlow (1)](https://github.com/user-attachments/assets/9ba231c2-e784-404f-bcb7-041b363e2126)
 
 ### 1.5 Glossary of Terms
-| Término | Definición |
-|-------|-----------|
-| Agentic AI Copilot | Asistente de inteligencia artificial que colabora contigo, toma iniciativa y ejecuta tareas de forma autónoma sin reemplazar al usuario. |
-| On-call Engineer | Ingeniero encargado de responder y resolver fallos o caídas en sistemas críticos cuando ocurre un incidente. |
-| Triaging Incidents | Proceso de clasificar y priorizar incidentes para decidir su urgencia y asignar al responsable adecuado. |
-| Stream of Alerts and Logs | Flujo continuo de alertas y registros que muestran el estado y comportamiento de una aplicación. |
-| LangGraph | Librería de Python del ecosistema LangChain para construir agentes multipaso con control de flujo y autocorrección. |
-| Langfuse | Plataforma de observabilidad para aplicaciones con LLMs que permite monitorear, medir y depurar agentes de IA. |
-| ChromaDB | Base de datos vectorial utilizada para almacenar y buscar información mediante embeddings. |
-| Embeddings | Representaciones numéricas de texto u otros datos que permiten comparar información por similitud semántica. |
+| Term | Definition |
+|------|------------|
+| Agentic AI Copilot | An AI assistant that collaborates with the user, proactively executes tasks, and supports decision-making without replacing the human. |
+| DevOps Engineer | An engineer responsible for maintaining system reliability, handling incidents, and ensuring critical services remain operational. |
+| Triaging Incidents | The process of categorizing and prioritizing incidents to determine urgency and assign the appropriate owner. |
+| Stream of Alerts and Logs | A continuous flow of alerts and logs that represent the state and behavior of an application. |
+| LangGraph | A Python library built on the LangChain ecosystem for creating multi-step, self-correcting AI agents. |
+| ChromaDB | A vector database used to store and retrieve information using embeddings. |
+| Embeddings | Numerical representations of data (such as text) that enable semantic similarity search. |
+| Observability | The ability to understand the internal state of a system by analyzing metrics, logs, and traces to detect and diagnose issues. |
+| Domain-Specific Agents | Specialized AI agents focused on specific technical domains (e.g., Cloud, CI/CD, Observability, Security) that assist users during incident management. |
 
 ---
 
