@@ -56,9 +56,9 @@ ChromaDB: A high-performance vector database that facilitates Retrieval-Augmente
 
 This layer ensures that Sentinel’s recommendations are both intelligent and contextually accurate.
 
-**D. Observability & Monitoring (Langfuse)**
+**D. Observability & Monitoring (LangSmith)**
 
-To maintain "Production-Grade" standards, Langfuse provides a full observability suite. It captures execution traces for every node in the graph, allowing developers to monitor model latency, token usage, and the accuracy of the "Chain of Thought" (CoT) for auditing purposes.
+To maintain production-grade standards, LangSmith provides a comprehensive observability and monitoring suite for the system. It captures execution traces across every node in the LangGraph workflow, allowing developers to monitor model latency, token usage, and reasoning traces for debugging and auditing purposes.
 
 **E. Architectural Summary**
 
