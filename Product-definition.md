@@ -59,6 +59,16 @@ Additionally, DevOps engineers review the agent’s reasoning and collected evid
 ### 1.4 Integration Process Description
 
 ### 1.5 Glossary of Terms
+| Término | Definición |
+|-------|-----------|
+| Agentic AI Copilot | Asistente de inteligencia artificial que colabora contigo, toma iniciativa y ejecuta tareas de forma autónoma sin reemplazar al usuario. |
+| On-call Engineer | Ingeniero encargado de responder y resolver fallos o caídas en sistemas críticos cuando ocurre un incidente. |
+| Triaging Incidents | Proceso de clasificar y priorizar incidentes para decidir su urgencia y asignar al responsable adecuado. |
+| Stream of Alerts and Logs | Flujo continuo de alertas y registros que muestran el estado y comportamiento de una aplicación. |
+| LangGraph | Librería de Python del ecosistema LangChain para construir agentes multipaso con control de flujo y autocorrección. |
+| Langfuse | Plataforma de observabilidad para aplicaciones con LLMs que permite monitorear, medir y depurar agentes de IA. |
+| ChromaDB | Base de datos vectorial utilizada para almacenar y buscar información mediante embeddings. |
+| Embeddings | Representaciones numéricas de texto u otros datos que permiten comparar información por similitud semántica. |
 
 ---
 
