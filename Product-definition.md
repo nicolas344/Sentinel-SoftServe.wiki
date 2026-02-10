@@ -36,12 +36,12 @@ All information is presented through a real-time React-based dashboard, where en
 | Name                           | GitHub Profile | Email                     | Role |
 |--------------------------------|----------------|---------------------------|------|
 | Leon Daniel Jaramillo Ramirez  | [leonjaramillo](https://github.com/leonjaramillo) | ljaram@softserveinc.com | Product Owner |
-| Nicolas Rico Montesino         | [nicolas344](https://github.com/nicolas344) | nricom@eafit.edu.co | — |
-| Santiago Alvares Diaz          | [sxntiagoad](https://github.com/sxntiagoad) | salvarezd3@eafit.edu.co | — |
-| Jacobo Montes Castaño          | [jacoEafit](https://github.com/jacoEafit) | jmontesca@eafit.edu.co | — |
-| Nicol Franchesca Garcia Tabares| [nfgarciat](https://github.com/nfgarciat) | nfgarciat@eafit.edu.co | — |
-| Thomas Osorio Zambrano         | [thomaszambrano](https://github.com/thomaszambrano) | tosorioz@eafit.edu.co | — |
-| Alejandro Rendon Correa        | [arendonc2](https://github.com/arendonc2) | arendonc2@eafit.edu.co | — |
+| Nicolas Rico Montesino         | [nicolas344](https://github.com/nicolas344) | nricom@eafit.edu.co | Scrum Master, Developer |
+| Santiago Alvares Diaz          | [sxntiagoad](https://github.com/sxntiagoad) | salvarezd3@eafit.edu.co | Developer |
+| Jacobo Montes Castaño          | [jacoEafit](https://github.com/jacoEafit) | jmontesca@eafit.edu.co | UX/UI |
+| Nicol Franchesca Garcia Tabares| [nfgarciat](https://github.com/nfgarciat) | nfgarciat@eafit.edu.co | Tester |
+| Thomas Osorio Zambrano         | [thomaszambrano](https://github.com/thomaszambrano) | tosorioz@eafit.edu.co | Developer |
+| Alejandro Rendon Correa        | [arendonc2](https://github.com/arendonc2) | arendonc2@eafit.edu.co | Architect |
 
 
 
