@@ -97,8 +97,7 @@ We conducted a brainstorming process where each team member proposed ideas relat
 <img width="900" height="700" alt="image" src="https://github.com/user-attachments/assets/ffcb9093-183a-414f-97d5-d855ce4b372f" />
 
 ### 2.2 Competitive Analysis
-### Competitive Analysis: AI-Driven DevOps Incident Triage
-As part of the architectural design for our Agentic DevOps Incident Triage Copilot, I have conducted a competitive analysis of three industry-leading solutions. This benchmark allows us to position our project within the AIOps ecosystem, justifying our choice of LangGraph, Gemini, and ChromaDB.
+As part of the architectural design for our Agentic DevOps Incident Triage Copilot, we conducted a competitive analysis of three industry-leading solutions. This benchmark allows us to position our project within the AIOps ecosystem, justifying our choice of LangGraph, Gemini, and ChromaDB.
 
 ### 1. PagerDuty (AIOps Features)
 Access link: [PagerDuty](https://www.pagerduty.com/)
