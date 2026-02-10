@@ -72,6 +72,10 @@ In summary, Sentinel’s component-based architecture ensures:
 
 This design enables Sentinel to function as an intelligent DevOps incident triage copilot while maintaining a simple and intuitive user experience.
 
+**F. Technologies Used**
+
+The Sentinel system is built using a modern DevOps and AI-oriented technology stack. The frontend is developed with React, providing a real-time and responsive dashboard for incident management. The backend is implemented using FastAPI, which acts as an API Gateway and enables asynchronous communication with low latency. Incident orchestration and agent workflow management are handled by LangGraph, allowing stateful and cyclic execution of the incident triage process. For intelligent reasoning, the system integrates the Gemini 2.5 Flash-Lite language model, while ChromaDB is used as a vector database to support Retrieval-Augmented Generation (RAG) over runbooks and organizational knowledge. System observability and monitoring of agent executions are provided by LangSmith; enabling traceability, performance analysis, and auditing of the AI-driven workflows.
+
 
 ## 5. System Component Diagram
 ```mermaid
