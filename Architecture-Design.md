@@ -11,6 +11,20 @@
 ## 1. Scope
 
 ## 2. System Dimensions and Non-Functional Requirements
+The following Non-Functional Requirements define the operational constraints and quality attributes of Sentinel.
+They describe how the system should perform under expected conditions, focusing on performance, availability, usability, scalability, and cost efficiency. These requirements are aligned with the academic scope of the project and the targeted MVP, ensuring that Sentinel remains functional, realistic, and demonstrable within limited resources.
+ID | Requirement Description
+-- | --
+NFR-01 | The system must load the main dashboard in less than 2 seconds in 95% of cases, supporting up to 3 concurrent users.
+NFR-02 | Critical operations such as incident detection, initial classification, and alert notification must complete in less than 15 seconds under normal load.
+NFR-03 | Sentinel must support 1 to 3 concurrent users without noticeable performance degradation.
+NFR-04 | The system must handle up to 10 HTTP requests per second and 5 WebSocket messages per second without data loss.
+NFR-05 | The user interface must allow users to review an active incident and understand its status in a maximum of 6 interactions.
+NFR-06 | The system must maintain at least 95% availability during academic usage hours and project demonstrations.
+NFR-07 | Incident data and agent state must persist across system restarts, allowing recovery from the last saved checkpoint.
+NFR-08 | The system must manage up to 200 stored incidents and 5 active incidents simultaneously without impacting performance.
+NFR-09 | Sentinel must function correctly on modern browsers (Chrome, Edge, Firefox, Safari) without requiring additional configuration.
+NFR-10 | The system must operate in a low-cost environment, supporting full local execution and limiting LLM usage to a maximum of 5 calls per minute.
 
 ## 3. Domain Modeling
 
