@@ -156,6 +156,7 @@ Comparison to our Project: Kubiya is a SaaS (Software as a Service) product. Our
 ## 3. User Story Mapping and Product Backlog
 
 ### 3.1 Story Mapping
+![Mapa de Historias de Usuario con Ejemplos 🚀](https://github.com/user-attachments/assets/bcafb574-5900-48e2-a170-6dd342b1b1f1)
 
 ### 3.2 Product Backlog
 [Link to backlog](https://github.com/users/nicolas344/projects/3)
