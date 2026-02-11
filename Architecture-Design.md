@@ -10,6 +10,18 @@
 
 ## 1. Scope
 
+Sentinel's MVP focuses on demonstrating the complete incident resolution flow using agentic AI, from automatic detection to learning documentation, in a controlled development environment.
+Functional Scope of the MVP:
+Includes:
+
+* Monitoring of Docker containers as the primary source of incidents
+* All 5 Labs: Alert Intake, Investigation, Decision & Planning, Action & Verification, and Post-Incident
+* Active specialized agents: Cloud Agent, Observability Agent, and Knowledge Agent coordinated by the Orchestrator
+* Initial knowledge base: runbooks embedded in ChromaDB
+* Processing capacity: 1-5 simultaneous incidents, storage of up to 200 historical incidents
+* Functional web dashboard with real-time visualization of agent reasoning
+* Guided execution of solutions with human approval for critical actions
+
 ## 2. System Dimensions and Non-Functional Requirements
 The following Non-Functional Requirements define the operational constraints and quality attributes of Sentinel.
 They describe how the system should perform under expected conditions, focusing on performance, availability, usability, scalability, and cost efficiency. These requirements are aligned with the academic scope of the project and the targeted MVP, ensuring that Sentinel remains functional, realistic, and demonstrable within limited resources.
