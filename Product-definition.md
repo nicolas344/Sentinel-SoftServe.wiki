@@ -153,3 +153,13 @@ Comparison to our Project: Kubiya is a SaaS (Software as a Service) product. Our
 [Link to backlog](https://github.com/users/nicolas344/projects/3)
 
 ### 3.3 Sprint 1 Planning
+By the end of Sprint 1 , the system must be able to:
+
+Authentication: User can log in and log out
+Detection: The system automatically detects when a container fails
+Dashboard: User can view the list of active incidents and their status
+Classification: The agent classifies the incident by type and severity (Alert Intake Lab)
+Evidence: The agent automatically collects logs and metrics (Investigation Lab)
+Transparency: User can see the agent’s reasoning in real time
+Notifications: User receives alerts for critical incidents
+Functional demo: A real Docker container incident that is detected, classified, and analyzed automatically in under 2 minutes, with full visualization of the process.
