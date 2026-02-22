@@ -18,9 +18,9 @@ scope, architecture, and initial interface design.
 -  [Interface Design](https://github.com/nicolas344/Sentinel-SoftServer/wiki/Interface-design)
 ### Presentation Slides
 [Sprint 0 Slides (Canva)](https://www.canva.com/design/DAHA928kBGw/lU0IBO4LCGvWWGgmTjrD0w/edit?utm_content=DAHA928kBGw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton)
-
 ### Meetings
-[text](url)
+[Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
+
 ---
 ## Team Members
 
