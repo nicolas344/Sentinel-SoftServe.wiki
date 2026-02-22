@@ -100,6 +100,8 @@ FR-19 | The system must provide a centralized view of incidents without exposing
 FR-20 | The system must notify the user when a critical incident is detected or changes its status.
 FR-21 | The system must allow the user to interact with the agent to perform queries about the incident.
 FR-22 | The system must allow exporting relevant incident information for external analysis or auditing.
+FR-23 | The system must allow users to log in using their credentials to access the platform securely.
+FR-24 | The system must allow authenticated users to log out, terminating their active session immediately.
 
 For the elicitation of the functional requirements described above, the team held several in-class meetings to discuss and define the expected behavior of the system. During these sessions, we collaboratively explored what features and capabilities the system should provide, based on the project description and the problem context.
 
