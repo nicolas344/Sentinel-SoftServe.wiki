@@ -22,6 +22,18 @@ scope, architecture, and initial interface design.
 [Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
 
 ---
+
+## Sprint 01 – MVP version 1
+
+Description..
+
+### Documentation
+
+### Presentation Slides
+
+### Meetings
+[Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
+---
 ## Team Members
 
 - **Nicolas Rico Montesino** — [nicolas344](https://github.com/nicolas344)
