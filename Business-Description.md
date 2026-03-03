@@ -1,6 +1,5 @@
-# 1.1 Business Description # 
+** 1.1 Business Description**
 
 
 
-
-# 1.2 Mission and Vision # 
+** 1.2 Mission and Vision **
