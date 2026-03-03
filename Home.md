@@ -25,7 +25,7 @@ scope, architecture, and initial interface design.
 
 ## Sprint 01 – MVP version 1
 
-Sprint 1 focuses on starting the product implementation and delivering the first functional MVP increment. The team is expected to show initial development progress, keep the backlog up to date, and provide evidence of sprint ceremonies. In addition to the working software, Sprint 1 requires the first version of the Business Case published covering: (1) Business Description, (2) Market Analysis, and (3) Product or Service—along with manual functional test cases designed and executed for the Sprint 1 user stories, and the implementation of software quality elements. Finally, the sprint deliverables must be presented during the sprint review/sustentation.
+Sprint 1 focuses on starting the product implementation and delivering the first functional MVP increment. The team is expected to show initial development progress, keep the backlog up to date, and provide evidence of sprint ceremonies. In addition to the working software, Sprint 1 requires the first version of the Business Case published covering: (1) Business Description, (2) Market Analysis, and (3) Product or Service—along with manual functional test cases designed and executed for the Sprint 1 user stories, and the implementation of software quality elements.
 
 ### Documentation
 - [Business Description](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Business-Description)
