@@ -37,6 +37,7 @@ Sprint 1 focuses on starting the product implementation and delivering the first
 
 ### Meetings
 [Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
+
 ---
 ## Team Members
 
