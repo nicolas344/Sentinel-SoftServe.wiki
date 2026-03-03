@@ -27,16 +27,19 @@ Across all segments, common needs include:
 ## 2.3 Target Customers
 The primary target customer for Sentinel is the DevOps / Platform Engineer, responsible for both real-time incident response and long-term system reliability.
 
-These professionals typically:
+These professionals typically operate under high-pressure conditions, where rapid decision-making is essential. Their workflow often involves:
 
-* Operate under time pressure during incidents.
+* Reviewing alerts from monitoring systems
+* Analyzing logs and metrics across multiple dashboards
+* Consulting runbooks and internal documentation
+* Coordinating with development teams
+* Executing remediation actions with minimal disruption
 
-* Analyze logs, metrics, and traces to determine root causes.
+Key insights into their behavior and preferences include:
+* They prefer tools that reduce context switching.
+* They value transparency in automated recommendations.
+* They require auditability and traceability of decisions.
+* They seek automation that assists, not replaces, human judgment.
+* They are cautious about high-risk automated actions without approval mechanisms.
 
-* Consult documentation and historical incidents for guidance.
-
-* Execute remediation actions while ensuring minimal system disruption.
-
-* Require transparency and traceability in decision-making processes.
-
-Sentinel is designed to support these engineers by reducing cognitive load, automating repetitive investigation tasks, and providing structured, explainable recommendations while maintaining human-in-the-loop validation.
+Sentinel is designed specifically to address these behavioral patterns by reducing cognitive load, structuring the triage process, and maintaining human oversight in critical decisions.
