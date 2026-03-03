@@ -23,12 +23,12 @@ By centralizing investigation, reasoning, and decision-making into a single plat
 Sentinel delivers value by transforming incident response from a fragmented, manual process into a structured, AI-assisted workflow.
 
 The benefits for the client include:
-* ## Reduced Mean Time to Resolution (MTTR): By automating evidence gathering and correlation, Sentinel accelerates root cause identification.
-* ## Lower Operational Cognitive Load: Engineers no longer need to switch between multiple dashboards and tools during incidents.
-* ## Automation of Repetitive Tasks: Log review, metric correlation, and documentation lookup are streamlined through AI.
-* ## Improved Reliability and Availability: Faster and more consistent resolution reduces downtime impact.
-* ## Human Control and Safety: Critical actions require explicit approval, ensuring responsible AI usage.
-* ## Transparency and Auditability: Every decision, action, and reasoning step is traceable within the system.
-* ## Continuous Operational Learning: Historical incidents are preserved to prevent recurrence and improve future responses.
+* Reduced Mean Time to Resolution (MTTR): By automating evidence gathering and correlation, Sentinel accelerates root cause identification.
+* Lower Operational Cognitive Load: Engineers no longer need to switch between multiple dashboards and tools during incidents.
+* Automation of Repetitive Tasks: Log review, metric correlation, and documentation lookup are streamlined through AI.
+* Improved Reliability and Availability: Faster and more consistent resolution reduces downtime impact.
+* Human Control and Safety: Critical actions require explicit approval, ensuring responsible AI usage.
+* Transparency and Auditability: Every decision, action, and reasoning step is traceable within the system.
+* Continuous Operational Learning: Historical incidents are preserved to prevent recurrence and improve future responses.
 
 Sentinel acts as a continuously available, context-aware DevOps assistant that enhances both immediate incident response and long-term system reliability without replacing human expertise.
