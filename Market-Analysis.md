@@ -9,15 +9,19 @@ Sentinel differentiates itself by providing an integrated, stateful, and AI-orch
 
 
 ## 2.2 Market Segmentation
-Some segments for Sentinel include:
+Sentinel targets organizations operating digital products where reliability and uptime are critical. The market can be segmented into the following categories:
 
-**SaaS and Digital Product Companies**: Organizations that rely on 24/7 service availability and must minimize downtime to protect revenue and user trust.
+**SaaS and Digital Product Companies**: These organizations rely on continuous service availability. Even minor outages can impact customer trust, retention, and subscription revenue. Their primary need is reducing MTTR and improving operational visibility.
 
-**Fintech and E-commerce Platforms**: Businesses where service interruptions translate directly into financial losses.
+**Fintech and E-commerce Platforms**: For these businesses, downtime directly translates into financial loss and reputational damage. They require structured incident management, rapid response, and auditability for compliance purposes.
 
-**Cloud-native and Microservices-based Teams**: Engineering teams managing distributed systems with high observability complexity.
+**Cloud-native and Microservices-based Teams**: Teams managing distributed systems face higher operational complexity due to multiple services, APIs, and infrastructure components. Their main challenge is correlating signals across observability tools and reducing cognitive overload during incidents.
 
-Each of these segments shares a common need: Reducing MTTR, improving operational efficiency, and maintaining reliable production environments.
+Across all segments, common needs include:
+* * Faster incident detection and resolution
+* * Reduced manual and repetitive investigative work
+* * Centralized operational visibility
+* * Structured workflows with accountability
 
 
 ## 2.3 Target Customers
