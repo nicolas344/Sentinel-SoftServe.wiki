@@ -29,6 +29,8 @@ Sprint 1 focuses on starting the product implementation and delivering the first
 
 ### Documentation
 - [Business Description](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Business-Description)
+- [Market Analysis](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Market-Analysis)
+
 
 
 ### Presentation Slides
