@@ -52,43 +52,54 @@ The architecture follows a decoupled, service-oriented design to ensure scalabil
 
 **A. User Interface Layer (React)**
 
-The frontend is built using React, providing a high-performance, reactive dashboard. It serves as the primary interface for DevOps engineers to submit unstructured log data and visualize the agent’s multi-stage reasoning process, ensuring transparency in automated decision-making.
+The frontend is built using React, providing a high-performance, reactive dashboard. It serves as the primary interface for DevOps engineers to visualize active incidents, review agent reasoning, and monitor the triage lifecycle in real time.
 
 This layer allows DevOps engineers to:
 
 * Visualize ongoing incidents and their current phase.
 
-* Inspect the agent’s reasoning process, collected evidence, and recommended actions.
+* Inspect the agent's reasoning process, collected evidence, and recommended actions.
 
 * Monitor incident timelines and resolution progress in real time.
 
-The frontend communicates exclusively with the backend through the API Gateway, ensuring a clean separation between presentation logic and system orchestration.
+The frontend communicates with the backend through the API Gateway and receives real-time updates via Supabase Realtime (WebSocket), ensuring the dashboard reflects the latest incident state without manual refresh.
 
 **B. Orchestration & Logic Layer (FastAPI & LangGraph)**
 
 This layer acts as the system's "nervous system", responsible for managing workflows, state, and communication between components.
 
-FastAPI: Managed as the backend gateway, it provides asynchronous endpoints to handle concurrent triage requests with low latency. It manages incident creation, user interactions, and real-time data exchange
+FastAPI: Managed as the backend gateway, it provides asynchronous endpoints to handle concurrent triage requests with low latency. It manages incident creation, user interactions, and real-time data exchange. Webhook alerts from Alertmanager are received here and dispatched as background tasks to avoid blocking the HTTP response.
 
-LangGraph: Unlike linear pipelines, LangGraph enables a stateful, cyclic workflow. It manages the AgentState, allowing the system to maintain context as it transitions between classification, research, and resolution nodes. This engine coordinates calls to AI models, knowledge sources, and monitoring tools, ensuring that each step of the incident resolution process is executed in the correct order and context.
+LangGraph: Unlike linear pipelines, LangGraph enables a stateful, cyclic workflow. It manages the AgentState, allowing the system to maintain context as it transitions between classification, research, and resolution nodes. This engine coordinates calls to the AI model, knowledge sources, and monitoring tools, ensuring that each step of the incident resolution process is executed in the correct order and context.
 
-**C. AI & Knowledge Layer (Gemini 2.5 Flash-Lite & ChromaDB)**
+**C. AI & Knowledge Layer (OpenAI gpt-4o-mini & ChromaDB)**
 
 The AI & Knowledge Layer provides the cognitive capabilities required for automated reasoning and informed decision-making:
 
-Gemini 2.5 Flash-Lite: Selected for its optimal balance between inference speed and technical reasoning. It interprets complex stack traces and generates human-readable remediation steps.
+**OpenAI gpt-4o-mini** (Sprint 1): Selected for its low cost and fast inference, making it suitable for academic environments with limited LLM budget. It classifies incident types (Lab 1) and generates root cause analysis with remediation recommendations (Lab 2). The model is configurable via environment variable, allowing a future upgrade to Gemini 2.5 Flash-Lite (Sprint 2) without code changes.
 
-ChromaDB: A high-performance vector database that facilitates Retrieval-Augmented Generation (RAG). It stores vectorized runbooks, ensuring that the agent's suggestions are grounded in validated organizational knowledge rather than general model training.
+**ChromaDB**: A high-performance vector database that facilitates Retrieval-Augmented Generation (RAG). It stores vectorized runbooks covering the five incident types (OOM, app crash, config error, dependency failure, unknown), ensuring that the agent's suggestions are grounded in validated operational knowledge rather than general model training alone.
 
-This layer ensures that Sentinel’s recommendations are both intelligent and contextually accurate.
+This layer ensures that Sentinel's recommendations are both intelligent and contextually accurate.
 
-**D. Observability & Monitoring (LangSmith)**
+**D. Observability & Monitoring (LangFuse — self-hosted)**
 
-To maintain production-grade standards, LangSmith provides a comprehensive observability and monitoring suite for the system. It captures execution traces across every node in the LangGraph workflow, allowing developers to monitor model latency, token usage, and reasoning traces for debugging and auditing purposes.
+To maintain production-grade standards, **LangFuse** (self-hosted, v2) provides comprehensive observability for the LangGraph agent. It captures execution traces across every node in the LangGraph workflow, allowing developers to monitor model latency, token usage, and reasoning traces for debugging and auditing purposes.
 
-**E. Architectural Summary**
+LangFuse is deployed as a self-hosted instance (port 3001) within the same Docker Compose stack as the rest of the infrastructure. This decision was made based on the Product Owner's recommendation (Leon Jaramillo — SoftServe) for compliance with future client requirements. LangFuse replaces LangSmith as the observability backend.
 
-In summary, Sentinel’s component-based architecture ensures:
+**E. Detection Infrastructure (Prometheus + Alertmanager + Loki + cAdvisor)**
+
+Sentinel uses an industry-standard observability stack for automatic incident detection:
+
+* **cAdvisor**: Scrapes real-time metrics from all running Docker containers and exposes them to Prometheus.
+* **Prometheus**: Evaluates alert rules (e.g., `container_last_seen` stale for > 20 seconds) and triggers alerts.
+* **Alertmanager**: Routes triggered alerts via webhook to the FastAPI backend (`POST /api/alerts`).
+* **Loki + Promtail**: Collects and stores container logs. When an alert fires, the backend queries Loki to retrieve the container's logs from the 5-minute window before the crash and attaches them to the incident.
+
+**F. Architectural Summary**
+
+In summary, Sentinel's component-based architecture ensures:
 
 * Clear separation of concerns between interface, orchestration, intelligence, and monitoring.
 
@@ -98,39 +109,70 @@ In summary, Sentinel’s component-based architecture ensures:
 
 This design enables Sentinel to function as an intelligent DevOps incident triage copilot while maintaining a simple and intuitive user experience.
 
-**F. Technologies Used**
+**G. Technologies Used**
 
-The Sentinel system is built using a modern DevOps and AI-oriented technology stack. The frontend is developed with React, providing a real-time and responsive dashboard for incident management. The backend is implemented using FastAPI, which acts as an API Gateway and enables asynchronous communication with low latency. Incident orchestration and agent workflow management are handled by LangGraph, allowing stateful and cyclic execution of the incident triage process. For intelligent reasoning, the system integrates the Gemini 2.5 Flash-Lite language model, while ChromaDB is used as a vector database to support Retrieval-Augmented Generation (RAG) over runbooks and organizational knowledge. System observability and monitoring of agent executions are provided by LangSmith; enabling traceability, performance analysis, and auditing of the AI-driven workflows.
+| Component | Technology | Sprint 1 | Notes |
+|---|---|---|---|
+| Frontend | React 19 + Vite + Tailwind CSS | ✅ | Real-time dashboard |
+| Backend | FastAPI + Uvicorn | ✅ | API Gateway, async |
+| Agent Orchestration | LangGraph | ✅ | Labs 1 & 2 |
+| LLM | OpenAI gpt-4o-mini | ✅ | Sprint 1; upgradeable via `.env` |
+| Vector DB | ChromaDB | ✅ | RAG over runbooks |
+| Auth & Realtime DB | Supabase | ✅ | JWT auth + WebSocket Realtime |
+| Agent Observability | LangFuse v2 (self-hosted) | ✅ | Replaces LangSmith |
+| Container Metrics | cAdvisor | ✅ | Docker metrics scraping |
+| Metrics & Alerting | Prometheus + Alertmanager | ✅ | Alert rules + webhook |
+| Log Storage | Loki + Promtail | ✅ | Container log collection |
+| Dashboards | Grafana | ✅ | Metrics + log visualization |
 
 
 ## 5. System Component Diagram
 ```mermaid
 graph TD
+    subgraph Detection_Infrastructure
+        CA[cAdvisor :8080]
+        PR[Prometheus :9090]
+        AM[Alertmanager :9093]
+        LK[Loki :3100]
+        PT[Promtail]
+    end
+
     subgraph Frontend_Layer
-        UI[React Dashboard]
+        UI[React Dashboard :5173]
     end
 
     subgraph Backend_Orchestration
-        API[API Gateway]
+        API[FastAPI :8000]
         LG[LangGraph Engine]
     end
 
     subgraph AI_Knowledge
-        LLM[Gemini 2.5 Flash-Lite]
-        DB[ChromaDB]
+        LLM[OpenAI gpt-4o-mini]
+        DB[ChromaDB :8001]
     end
 
-    subgraph Monitoring
-        LF[LangSmith]
+    subgraph Observability
+        LF[LangFuse self-hosted :3001]
+        GF[Grafana :3000]
     end
 
-    UI --> API
+    subgraph Database
+        SB[Supabase DB + Realtime]
+    end
+
+    CA --> PR
+    PT --> LK
+    PR --> AM
+    AM -->|webhook POST /api/alerts| API
     API --> LG
-    LG <--> LLM
-    LG <--> DB
-    LG --> LF
-    LG --> API
-    API --> UI
-
-
+    API -->|query logs| LK
+    API --> SB
+    LG <-->|Lab 1 & 2| LLM
+    LG <-->|RAG runbooks| DB
+    LG -->|traces| LF
+    LG --> SB
+    SB -->|Realtime WebSocket| UI
+    UI --> API
+    PR --> GF
+    LK --> GF
 ```
