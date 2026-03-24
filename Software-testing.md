@@ -1,14 +1,8 @@
 # Table of Contents
 
 - [Executive Summary](#executive-summary)
-- [Implemented User Stories](#implemented-user-stories)
-  - [US-01: View incident list](#us-01-view-incident-list)
-  - [US-02: View full incident details](#us-02-view-full-incident-details)
-  - [US-03a: Automatic incident detection](#us-03a-automatic-incident-detection)
-  - [US-03b: Manual incident creation](#us-03b-manual-incident-creation)
-  - [US-04: Automatic incident classification](#us-04-automatic-incident-classification)
-  - [US-08a: Automatic root cause analysis](#us-08a-automatic-root-cause-analysis)
-  - [US-15: Critical incident notifications](#us-15-critical-incident-notifications)
+- [Automated Tests](#automated-tests)
+- [Manual Validation (UI Testing)](#manual-validation-ui-testing)
 - [Execution Guide](#execution-guide)
 - [Metrics and Statistics](#metrics-and-statistics)
 - [Technical Configuration](#technical-configuration)
@@ -20,6 +14,8 @@
 *(Content here)*
 
 ---
+
+# Automated Tests
 
 ## Implemented User Stories
 
@@ -224,6 +220,38 @@ These tests verify that notifications are sent only when appropriate and that th
 
 3. **test_notification_payload_has_required_fields**  
    Verifies the structure and content of the notification.
+
+---
+
+# Manual Validation (UI Testing)
+
+### Purpose
+This section describes manual tests performed directly from the user interface to validate that the system behaves correctly from an end-user perspective.
+
+### Approach
+The application is executed locally, and different user flows are tested through the dashboard.  
+These tests complement automated tests by validating visual behavior, navigation, and real-time updates.
+
+### What is validated
+
+- Incident list is displayed correctly in the dashboard  
+- Filters and sorting work as expected in the UI  
+- Incident detail view shows complete and formatted information  
+- Manual incident creation form works properly  
+- Automatic updates appear without page reload (Realtime behavior)  
+- Notifications are displayed for critical and high incidents  
+- Navigation between views works correctly  
+
+### Evidence
+
+Screenshots and/or recordings are captured to demonstrate:
+
+- Correct rendering of data  
+- Proper UI interactions  
+- Real-time updates  
+- Notification behavior  
+
+*(Insert images or links here)*
 
 ---
 
