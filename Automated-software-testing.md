@@ -28,18 +28,15 @@
 ### Functionality
 (Return a list of incidents for the dashboard, newest first, with an optional filter by status)
 
----
 
 ### Test Type
 - **API integration**: FastAPI TestClient  
 - **Unit tests**: Supabase mocked  
 
----
 
 ### Justification
 Checks that the list endpoint returns the right JSON, applies descending order on `created_at`, supports a simple status filter, and responds cleanly when there are no rows—all without calling real Supabase.
 
----
 
 ### Implemented Tests (4)
 
@@ -55,6 +52,8 @@ Checks that the list endpoint returns the right JSON, applies descending order o
 4. **test_list_incidents_empty_list**  
    Empty list: HTTP 200 and an empty JSON array.
 
+
+---
 
 ### US-02: View full incident details
 
