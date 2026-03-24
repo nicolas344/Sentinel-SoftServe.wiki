@@ -140,7 +140,19 @@ test_auto_classification_sets_investigating_before_llm_runs — Confirms investi
 test_auto_classification_llm_error_persists_unknown — Classifier failure yields unknown and updates incident_type accordingly.
 
 ### US-08a: Automatic root cause analysis
-*(Content here)*
+Functionality:
+The backend can run root cause analysis on incident logs via an injected analyze_fn (LLM + runbooks/vector store). It writes a short root cause, at least three recommended actions, and urgency (immediate / monitor / low) into agent_reasoning as JSON and sets status to analyzed.
+
+Test type: Service tests under tests/services/; analyzer and Supabase are mocked.
+
+Justification:
+Confirms the happy path persists analyzed and structured agent_reasoning, that analysis errors do not raise and skip DB writes, and that fewer than three actions do not persist invalid results.
+
+Implemented tests (3):
+
+test_root_cause_analysis_success_persists_reasoning_and_analyzed_status — Valid analysis is stored with analyzed status and correct JSON content.
+test_root_cause_analysis_failure_does_not_raise_and_skips_db — Analyzer failure returns False and leaves the mock DB untouched.
+test_root_cause_analysis_insufficient_actions_skips_persist — Fewer than three actions yields **False** and no update
 
 ### US-15: Critical incident notifications
 *(Content here)*
