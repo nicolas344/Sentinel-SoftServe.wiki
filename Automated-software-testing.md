@@ -23,151 +23,195 @@
 
 ## Implemented User Stories
 
+---
+
 ## US-01 — View incident list
 
 ### Functionality
-(Return a list of incidents for the dashboard, newest first, with an optional filter by status)
-
+Returns a list of incidents for the dashboard, ordered from newest to oldest, with optional filtering by status.
 
 ### Test Type
-- **API integration**: FastAPI TestClient  
-- **Unit tests**: Supabase mocked  
-
+- API integration (FastAPI TestClient)  
+- Unit tests with mocked Supabase  
 
 ### Justification
-Checks that the list endpoint returns the right JSON, applies descending order on `created_at`, supports a simple status filter, and responds cleanly when there are no rows—all without calling real Supabase.
-
+Ensures the endpoint returns correct data, applies sorting, supports filtering, and handles empty results without using a real database.
 
 ### Implemented Tests (4)
 
 1. **test_list_incidents_success_returns_rows**  
-   Happy path: HTTP 200 and payload matches the mocked list.
+   Returns HTTP 200 with the expected list of incidents.
 
 2. **test_list_incidents_orders_by_created_at_desc**  
-   Basic ordering: query uses `created_at` with `desc=True`.
+   Verifies incidents are ordered by newest first.
 
 3. **test_list_incidents_filters_by_status_query_param**  
-   Representative filter: `?status=detected` applies an equality filter on status.
+   Checks filtering by status works correctly.
 
 4. **test_list_incidents_empty_list**  
-   Empty list: HTTP 200 and an empty JSON array.
-
+   Returns an empty list when no incidents exist.
 
 ---
 
-### US-02: View full incident details
+## US-02 — View full incident details
 
-#### Functionality
-Fetch one incident by ID and return its main fields: container, severity, status, server, time, logs, type, and agent reasoning
+### Functionality
+Retrieves a single incident by ID, including all key data such as container, severity, status, logs, and analysis.
 
-#### Test Type
-- **Integration tests**: API endpoint (`GET /api/incidents/{id}`)  
-- **Unit tests**: Handler + Loki helper (with mocks)  
+### Test Type
+- API integration (`GET /api/incidents/{id}`)  
+- Unit tests with mocked Supabase and Loki  
 
-#### Justification
-We check that the `GET /api/incidents/{id}` path works end-to-end and that Loki-related code still behaves when Loki fails—all without real Supabase or Loki.
+### Justification
+Validates that the endpoint works correctly and handles missing data or log failures without crashing.
 
-#### Implemented Tests (7)
+### Implemented Tests (7)
 
 1. **test_get_incident_logic_returns_expected_fields**  
-   Handler returns all expected fields when data exists.
+   Returns all required fields when the incident exists.
 
 2. **test_get_incident_logic_returns_404_when_not_found**  
-   Handler returns 404 when there is no row.
+   Returns 404 if the incident does not exist.
 
 3. **test_get_incident_api_success_returns_full_details**  
-   HTTP 200 and full JSON from the endpoint.
+   Endpoint returns full incident data successfully.
 
 4. **test_get_incident_api_returns_404_when_incident_missing**  
-   HTTP 404 for a bad ID.
+   Endpoint returns 404 for invalid ID.
 
 5. **test_get_incident_api_simulates_realtime_update**  
-   Second GET sees updated data (simulated live update).
+   Simulates updated data between requests.
 
 6. **test_query_loki_logs_formats_output_lines**  
-   Mock Loki response is turned into readable log lines.
+   Formats logs correctly from Loki response.
 
 7. **test_query_loki_logs_returns_empty_when_loki_unavailable**  
-   If Loki is down, logs come back empty instead of crashing.
+   Returns empty logs if Loki fails.
 
 ---
 
-### US-03a: Automatic incident detection
-US-03a — Automatic incident detection
+## US-03a — Automatic incident detection
 
-Functionality:
-The backend accepts Alertmanager-style webhooks at POST /api/alerts. On active failure alerts (firing), it creates incidents in Supabase using container and server information from the alert. Resolved alerts do not open new incidents; they follow the existing resolve path (update open incidents for that container).
+### Functionality
+Receives alerts from Alertmanager and automatically creates incidents when failures are detected.
 
-Test type: API integration with FastAPI TestClient; Supabase and Loki are mocked (no real Prometheus, Alertmanager, or Supabase).
+### Test Type
+- API integration (FastAPI TestClient)  
+- Supabase mocked  
 
-Justification:
-Confirms the main happy path for automatic detection, that non-failure events (resolved) do not insert new incidents, and that bad payloads are rejected cleanly.
+### Justification
+Ensures valid alerts create incidents, non-failure alerts are ignored, and invalid payloads are handled properly.
 
-Implemented tests (3):
+### Implemented Tests (3)
 
-test_alerts_firing_creates_incident — Valid firing alert creates one incident with expected container_name, server_name, and related fields.
-test_alerts_resolved_does_not_create_incident — resolved alert performs no insert; the mock records an update for the resolve flow.
-test_alerts_invalid_payload_returns_unprocessable — Invalid body (missing required structure) returns 422.
+1. **test_alerts_firing_creates_incident**  
+   Valid alert creates a new incident.
 
-### US-03b: Manual incident creation
-Functionality:
-Authenticated clients can create an incident via POST /api/incidents/ with title, container/service name (container_name), and severity (critical, high, medium, low). The row is stored with status detected.
+2. **test_alerts_resolved_does_not_create_incident**  
+   Resolved alerts do not create new incidents.
 
-Test type: API tests using TestClient; Supabase is mocked (no real DB).
+3. **test_alerts_invalid_payload_returns_unprocessable**  
+   Invalid payload returns HTTP 422.
 
-Justification:
-Covers a successful manual create, Pydantic validation when required fields are missing, and rejection of an invalid severity value.
+---
 
-Implemented tests (3):
+## US-03b — Manual incident creation
 
-test_create_manual_incident_success — Valid request returns the saved incident shape and performs one insert with the expected fields.
-test_create_manual_incident_missing_required_fields — Incomplete JSON returns 422.
-test_create_manual_incident_invalid_severity — Non-allowed severity returns 422.
+### Functionality
+Allows users to manually create incidents via API with required fields.
 
-### US-04: Automatic incident classification
-Functionality:
-After an incident exists, the backend can run auto-classification: set investigating, call an injectable LLM/classifier using title, severity, logs, then save the label in incident_type (app_crash, oom, config_error, dependency_failure, or unknown).
+### Test Type
+- API tests (TestClient)  
+- Supabase mocked  
 
-Test type: Service-level unit tests in tests/services/; Supabase and LLM are mocked.
+### Justification
+Ensures valid creation works and invalid inputs are rejected.
 
-Justification:
-Checks a successful labeled save, that investigating is applied before classification finishes, and that LLM errors still persist unknown.
+### Implemented Tests (3)
 
-Implemented tests (3):
+1. **test_create_manual_incident_success**  
+   Successfully creates an incident.
 
-test_auto_classification_success_persists_valid_label — Valid classifier output is stored after the investigating step.
-test_auto_classification_sets_investigating_before_llm_runs — Confirms investigating is the persisted state when the classifier runs.
-test_auto_classification_llm_error_persists_unknown — Classifier failure yields unknown and updates incident_type accordingly.
+2. **test_create_manual_incident_missing_required_fields**  
+   Missing fields return HTTP 422.
 
-### US-08a: Automatic root cause analysis
-Functionality:
-The backend can run root cause analysis on incident logs via an injected analyze_fn (LLM + runbooks/vector store). It writes a short root cause, at least three recommended actions, and urgency (immediate / monitor / low) into agent_reasoning as JSON and sets status to analyzed.
+3. **test_create_manual_incident_invalid_severity**  
+   Invalid severity is rejected.
 
-Test type: Service tests under tests/services/; analyzer and Supabase are mocked.
+---
 
-Justification:
-Confirms the happy path persists analyzed and structured agent_reasoning, that analysis errors do not raise and skip DB writes, and that fewer than three actions do not persist invalid results.
+## US-04 — Automatic incident classification
 
-Implemented tests (3):
+### Functionality
+Classifies incidents automatically using a service (LLM) and updates their type and status.
 
-test_root_cause_analysis_success_persists_reasoning_and_analyzed_status — Valid analysis is stored with analyzed status and correct JSON content.
-test_root_cause_analysis_failure_does_not_raise_and_skips_db — Analyzer failure returns False and leaves the mock DB untouched.
-test_root_cause_analysis_insufficient_actions_skips_persist — Fewer than three actions yields **False** and no update
+### Test Type
+- Unit tests (services layer)  
+- LLM and Supabase mocked  
 
-### US-15: Critical incident notifications
-Functionality:
-When an incident is critical or high, the app can send a notification through an injected send_fn. Medium and low do not trigger a send. The payload includes service, incident type, and timestamp.
+### Justification
+Ensures classification is saved correctly, status changes properly, and failures are handled.
 
-Test type: Service-style tests in tests/services/; the notification backend is a callable mock.
+### Implemented Tests (3)
 
-Justification:
-Covers the two severities that must notify, the two that must not, and the exact shape of the notification payload.
+1. **test_auto_classification_success_persists_valid_label**  
+   Stores a valid classification result.
 
-Implemented tests (3):
+2. **test_auto_classification_sets_investigating_before_llm_runs**  
+   Sets status to "investigating" before classification.
 
-test_notification_sent_for_critical_or_high — Critical and high dispatch one notification with the right fields.
-test_notification_not_sent_for_medium_or_low — Medium and low do not dispatch.
-test_notification_payload_has_required_fields — Payload contains service, incident_type, and timestamp only, with expected values.
+3. **test_auto_classification_llm_error_persists_unknown**  
+   Stores "unknown" when classification fails.
+
+---
+
+## US-08a — Automatic root cause analysis
+
+### Functionality
+Analyzes logs to generate root cause, recommended actions, and urgency level.
+
+### Test Type
+- Unit tests (services layer)  
+- Analyzer and Supabase mocked  
+
+### Justification
+Ensures analysis results are stored correctly and failures do not break the system.
+
+### Implemented Tests (3)
+
+1. **test_root_cause_analysis_success_persists_reasoning_and_analyzed_status**  
+   Stores analysis and updates status to "analyzed".
+
+2. **test_root_cause_analysis_failure_does_not_raise_and_skips_db**  
+   Handles errors without crashing.
+
+3. **test_root_cause_analysis_insufficient_actions_skips_persist**  
+   Skips saving when results are incomplete.
+
+---
+
+## US-15 — Critical incident notifications
+
+### Functionality
+Sends notifications for critical and high severity incidents.
+
+### Test Type
+- Unit/service tests  
+- Notification system mocked  
+
+### Justification
+Ensures notifications are sent only when needed and contain correct data.
+
+### Implemented Tests (3)
+
+1. **test_notification_sent_for_critical_or_high**  
+   Sends notifications for critical and high incidents.
+
+2. **test_notification_not_sent_for_medium_or_low**  
+   Does not send notifications for lower severity.
+
+3. **test_notification_payload_has_required_fields**  
+   Includes correct data in notification.
 
 ---
 
