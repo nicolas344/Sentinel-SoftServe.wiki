@@ -2,12 +2,13 @@
 
 - [Executive Summary](#executive-summary)
 - [Implemented User Stories](#implemented-user-stories)
-  - [US-02: View full incident details](US-02: View full incident details)
-  - [US13 - Heat Exchanger Comparison](#us13---heat-exchanger-comparison)
-  - [US15 - Automatic Alerts](#us15---automatic-alerts)
-  - [US17 - Performance Comparison](#us17---performance-comparison)
-  - [US18 - CSV Export](#us18---csv-export)
-  - [US21 - Alert History](#us21---alert-history)
+  - [US-01: View incident list](#us-01-view-incident-list)
+  - [US-02: View full incident details](#us-02-view-full-incident-details)
+  - [US-03a: Automatic incident detection](#us-03a-automatic-incident-detection)
+  - [US-03b: Manual incident creation](#us-03b-manual-incident-creation)
+  - [US-04: Automatic incident classification](#us-04-automatic-incident-classification)
+  - [US-08a: Automatic root cause analysis](#us-08a-automatic-root-cause-analysis)
+  - [US-15: Critical incident notifications](#us-15-critical-incident-notifications)
 - [Execution Guide](#execution-guide)
 - [Metrics and Statistics](#metrics-and-statistics)
 - [Technical Configuration](#technical-configuration)
@@ -20,22 +21,25 @@
 
 ## Implemented User Stories
 
+### US-01: View incident list
+*(Content here)*
+
 ### US-02: View full incident details
 *(Content here)*
 
-### US13 - Heat Exchanger Comparison
+### US-03a: Automatic incident detection
 *(Content here)*
 
-### US15 - Automatic Alerts
+### US-03b: Manual incident creation
 *(Content here)*
 
-### US17 - Performance Comparison
+### US-04: Automatic incident classification
 *(Content here)*
 
-### US18 - CSV Export
+### US-08a: Automatic root cause analysis
 *(Content here)*
 
-### US21 - Alert History
+### US-15: Critical incident notifications
 *(Content here)*
 
 ## Execution Guide
