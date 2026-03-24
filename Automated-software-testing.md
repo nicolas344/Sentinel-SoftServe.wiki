@@ -93,7 +93,21 @@ We check that the `GET /api/incidents/{id}` path works end-to-end and that Loki-
 ---
 
 ### US-03a: Automatic incident detection
-*(Content here)*
+US-03a — Automatic incident detection
+
+Functionality:
+The backend accepts Alertmanager-style webhooks at POST /api/alerts. On active failure alerts (firing), it creates incidents in Supabase using container and server information from the alert. Resolved alerts do not open new incidents; they follow the existing resolve path (update open incidents for that container).
+
+Test type: API integration with FastAPI TestClient; Supabase and Loki are mocked (no real Prometheus, Alertmanager, or Supabase).
+
+Justification:
+Confirms the main happy path for automatic detection, that non-failure events (resolved) do not insert new incidents, and that bad payloads are rejected cleanly.
+
+Implemented tests (3):
+
+test_alerts_firing_creates_incident — Valid firing alert creates one incident with expected container_name, server_name, and related fields.
+test_alerts_resolved_does_not_create_incident — resolved alert performs no insert; the mock records an update for the resolve flow.
+test_alerts_invalid_payload_returns_unprocessable — Invalid body (missing required structure) returns 422.
 
 ### US-03b: Manual incident creation
 *(Content here)*
