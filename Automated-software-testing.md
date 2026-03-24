@@ -17,35 +17,28 @@
 ---
 
 ## Executive Summary
-## Functionality
-
-(Fetch one incident by ID and return its main fields)
-
-- Container  
-- Severity  
-- Status  
-- Server  
-- Time  
-- Logs  
-- Type  
-- Agent reasoning  
+*(Content here)*
 
 ---
 
-## Test Type
+## Implemented User Stories
 
+### US-01: View incident list
+*(Content here)*
+
+### US-02: View full incident details
+
+#### Functionality
+(Fetch one incident by ID and return its main fields: container, severity, status, server, time, logs, type, and agent reasoning)
+
+#### Test Type
 - **Integration tests**: API endpoint (`GET /api/incidents/{id}`)  
 - **Unit tests**: Handler + Loki helper (with mocks)  
 
----
+#### Justification
+We check that the `GET /api/incidents/{id}` path works end-to-end and that Loki-related code still behaves when Loki fails—all without real Supabase or Loki.
 
-## Justification
-
-We verify that the `GET /api/incidents/{id}` path works end-to-end and that Loki-related code still behaves correctly when Loki fails—all without requiring real Supabase or Loki services.
-
----
-
-## Implemented Tests (7)
+#### Implemented Tests (7)
 
 1. **test_get_incident_logic_returns_expected_fields**  
    Handler returns all expected fields when data exists.
@@ -68,14 +61,7 @@ We verify that the `GET /api/incidents/{id}` path works end-to-end and that Loki
 7. **test_query_loki_logs_returns_empty_when_loki_unavailable**  
    If Loki is down, logs come back empty instead of crashing.
 
-
-## Implemented User Stories
-
-### US-01: View incident list
-*(Content here)*
-
-### US-02: View full incident details
-*(Content here)*
+---
 
 ### US-03a: Automatic incident detection
 *(Content here)*
@@ -92,6 +78,8 @@ We verify that the `GET /api/incidents/{id}` path works end-to-end and that Loki
 ### US-15: Critical incident notifications
 *(Content here)*
 
+---
+
 ## Execution Guide
 *(Content here)*
 
@@ -103,3 +91,4 @@ We verify that the `GET /api/incidents/{id}` path works end-to-end and that Loki
 
 ## Execution Evidence
 *(Content here)*
+
