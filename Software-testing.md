@@ -258,11 +258,5 @@ Screenshots and/or recordings are captured to demonstrate:
 ## Execution Guide
 *(Content here)*
 
-## Metrics and Statistics
-*(Content here)*
-
-## Technical Configuration
-*(Content here)*
-
 ## Execution Evidence
 *(Content here)*
