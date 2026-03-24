@@ -110,7 +110,19 @@ test_alerts_resolved_does_not_create_incident — resolved alert performs no ins
 test_alerts_invalid_payload_returns_unprocessable — Invalid body (missing required structure) returns 422.
 
 ### US-03b: Manual incident creation
-*(Content here)*
+Functionality:
+Authenticated clients can create an incident via POST /api/incidents/ with title, container/service name (container_name), and severity (critical, high, medium, low). The row is stored with status detected.
+
+Test type: API tests using TestClient; Supabase is mocked (no real DB).
+
+Justification:
+Covers a successful manual create, Pydantic validation when required fields are missing, and rejection of an invalid severity value.
+
+Implemented tests (3):
+
+test_create_manual_incident_success — Valid request returns the saved incident shape and performs one insert with the expected fields.
+test_create_manual_incident_missing_required_fields — Incomplete JSON returns 422.
+test_create_manual_incident_invalid_severity — Non-allowed severity returns 422.
 
 ### US-04: Automatic incident classification
 *(Content here)*
