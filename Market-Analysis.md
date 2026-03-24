@@ -18,10 +18,10 @@ Sentinel targets organizations operating digital products where reliability and 
 **Cloud-native and Microservices-based Teams**: Teams managing distributed systems face higher operational complexity due to multiple services, APIs, and infrastructure components. Their main challenge is correlating signals across observability tools and reducing cognitive overload during incidents.
 
 Across all segments, common needs include:
-* * Faster incident detection and resolution
-* * Reduced manual and repetitive investigative work
-* * Centralized operational visibility
-* * Structured workflows with accountability
+- Faster incident detection and resolution
+- Reduced manual and repetitive investigative work
+- Centralized operational visibility
+- Structured workflows with accountability
 
 
 ## 2.3 Target Customers
@@ -36,10 +36,27 @@ These professionals typically operate under high-pressure conditions, where rapi
 * Executing remediation actions with minimal disruption
 
 Key insights into their behavior and preferences include:
-* They prefer tools that reduce context switching.
-* They value transparency in automated recommendations.
-* They require auditability and traceability of decisions.
-* They seek automation that assists, not replaces, human judgment.
-* They are cautious about high-risk automated actions without approval mechanisms.
+- They prefer tools that reduce context switching.
+- They value transparency in automated recommendations.
+- They require auditability and traceability of decisions.
+- They seek automation that assists, not replaces, human judgment.
+- They are cautious about high-risk automated actions without approval mechanisms.
 
 Sentinel is designed specifically to address these behavioral patterns by reducing cognitive load, structuring the triage process, and maintaining human oversight in critical decisions.
+
+## 2.4 Competitive Landscape
+
+Sentinel operates in a space alongside established incident management platforms. The following table compares Sentinel against the three most relevant alternatives:
+
+| Criterion | PagerDuty | Datadog | Kubiya.ai | **Sentinel** |
+|-----------|-----------|---------|-----------|--------------|
+| Automatic incident detection | ✅ (requires manual config) | ✅ (requires manual config) | ❌ | ✅ Zero-config via Prometheus + cAdvisor |
+| AI-powered triage | Partial (noise reduction only) | Partial (anomaly detection) | ✅ (Slack-based) | ✅ Multi-stage agentic reasoning (LangGraph) |
+| Transparent agent reasoning | ❌ Black box | ❌ | ❌ | ✅ Full chain-of-thought visible to engineer |
+| Runbook-grounded recommendations | ❌ | ❌ | Partial | ✅ RAG over runbooks (ChromaDB) |
+| Native DevOps stack integration | Partial | ✅ | Partial | ✅ Prometheus, Loki, Grafana, Docker |
+| Self-hosted / on-premise | ❌ | ❌ | ❌ | ✅ Full Docker Compose deployment |
+| Human-in-the-loop for critical actions | ❌ | ❌ | Partial | ✅ Approval required for high-risk decisions |
+| Cost model | $19–$59/user/month | Variable | Variable | Open source |
+
+**Key differentiator:** Sentinel is the only solution in this comparison that combines automatic detection, multi-stage agentic reasoning, and full transparency of the AI decision-making process — all within a self-hosted, open-source architecture that integrates with tools teams already use.

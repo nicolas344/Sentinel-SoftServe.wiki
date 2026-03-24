@@ -160,16 +160,16 @@ main (always stable)
 
 ## 4. Continuous Integration Pipeline
 
-> ⚠️ **Status:** In progress — to be completed during Sprint 1.
+> 📅 **Status:** Planned for Sprint 2.
 
-The project uses **GitHub Actions** to automate quality checks on every Pull Request targeting `main`.
+The project will use **GitHub Actions** to automate quality checks on every Pull Request targeting `main`.
 
 **Pipeline goals:**
 - Block merges until linting passes (ruff + ESLint)
 - Require at least one peer approval before merging
 - Auto-deploy documentation on merge to `main`
 
-**Workflow file:** `.github/workflows/ci.yml` *(pending)*
+**Workflow file:** `.github/workflows/ci.yml` *(Sprint 2)*
 
 **Planned steps:**
 
@@ -187,5 +187,3 @@ jobs:
     - Install Node dependencies
     - Run: npm run lint (ESLint)
 ```
-
-**Documentation deploy workflow** (`.github/workflows/docs.yml`) is already configured and triggers on push to `main` when `docs/` or `mkdocs.yml` changes.
