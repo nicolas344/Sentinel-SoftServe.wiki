@@ -125,7 +125,19 @@ test_create_manual_incident_missing_required_fields — Incomplete JSON returns 
 test_create_manual_incident_invalid_severity — Non-allowed severity returns 422.
 
 ### US-04: Automatic incident classification
-*(Content here)*
+Functionality:
+After an incident exists, the backend can run auto-classification: set investigating, call an injectable LLM/classifier using title, severity, logs, then save the label in incident_type (app_crash, oom, config_error, dependency_failure, or unknown).
+
+Test type: Service-level unit tests in tests/services/; Supabase and LLM are mocked.
+
+Justification:
+Checks a successful labeled save, that investigating is applied before classification finishes, and that LLM errors still persist unknown.
+
+Implemented tests (3):
+
+test_auto_classification_success_persists_valid_label — Valid classifier output is stored after the investigating step.
+test_auto_classification_sets_investigating_before_llm_runs — Confirms investigating is the persisted state when the classifier runs.
+test_auto_classification_llm_error_persists_unknown — Classifier failure yields unknown and updates incident_type accordingly.
 
 ### US-08a: Automatic root cause analysis
 *(Content here)*
