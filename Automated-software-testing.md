@@ -155,7 +155,19 @@ test_root_cause_analysis_failure_does_not_raise_and_skips_db — Analyzer failur
 test_root_cause_analysis_insufficient_actions_skips_persist — Fewer than three actions yields **False** and no update
 
 ### US-15: Critical incident notifications
-*(Content here)*
+Functionality:
+When an incident is critical or high, the app can send a notification through an injected send_fn. Medium and low do not trigger a send. The payload includes service, incident type, and timestamp.
+
+Test type: Service-style tests in tests/services/; the notification backend is a callable mock.
+
+Justification:
+Covers the two severities that must notify, the two that must not, and the exact shape of the notification payload.
+
+Implemented tests (3):
+
+test_notification_sent_for_critical_or_high — Critical and high dispatch one notification with the right fields.
+test_notification_not_sent_for_medium_or_low — Medium and low do not dispatch.
+test_notification_payload_has_required_fields — Payload contains service, incident_type, and timestamp only, with expected values.
 
 ---
 
