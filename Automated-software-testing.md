@@ -2,7 +2,7 @@
 
 - [Executive Summary](#executive-summary)
 - [Implemented User Stories](#implemented-user-stories)
-  - [US10 - Refrigeration Cycle](#us10---refrigeration-cycle)
+  - [US-02: View full incident details](US-02: View full incident details)
   - [US13 - Heat Exchanger Comparison](#us13---heat-exchanger-comparison)
   - [US15 - Automatic Alerts](#us15---automatic-alerts)
   - [US17 - Performance Comparison](#us17---performance-comparison)
@@ -20,7 +20,7 @@
 
 ## Implemented User Stories
 
-### US10 - Refrigeration Cycle
+### US-02: View full incident details
 *(Content here)*
 
 ### US13 - Heat Exchanger Comparison
