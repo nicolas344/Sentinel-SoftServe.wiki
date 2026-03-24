@@ -17,7 +17,57 @@
 ---
 
 ## Executive Summary
-*(Content here)*
+## Functionality
+
+(Fetch one incident by ID and return its main fields)
+
+- Container  
+- Severity  
+- Status  
+- Server  
+- Time  
+- Logs  
+- Type  
+- Agent reasoning  
+
+---
+
+## Test Type
+
+- **Integration tests**: API endpoint (`GET /api/incidents/{id}`)  
+- **Unit tests**: Handler + Loki helper (with mocks)  
+
+---
+
+## Justification
+
+We verify that the `GET /api/incidents/{id}` path works end-to-end and that Loki-related code still behaves correctly when Loki fails—all without requiring real Supabase or Loki services.
+
+---
+
+## Implemented Tests (7)
+
+1. **test_get_incident_logic_returns_expected_fields**  
+   Handler returns all expected fields when data exists.
+
+2. **test_get_incident_logic_returns_404_when_not_found**  
+   Handler returns 404 when there is no row.
+
+3. **test_get_incident_api_success_returns_full_details**  
+   HTTP 200 and full JSON from the endpoint.
+
+4. **test_get_incident_api_returns_404_when_incident_missing**  
+   HTTP 404 for a bad ID.
+
+5. **test_get_incident_api_simulates_realtime_update**  
+   Second GET sees updated data (simulated live update).
+
+6. **test_query_loki_logs_formats_output_lines**  
+   Mock Loki response is turned into readable log lines.
+
+7. **test_query_loki_logs_returns_empty_when_loki_unavailable**  
+   If Loki is down, logs come back empty instead of crashing.
+
 
 ## Implemented User Stories
 
