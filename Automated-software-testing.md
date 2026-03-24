@@ -29,7 +29,7 @@
 ### US-02: View full incident details
 
 #### Functionality
-(Fetch one incident by ID and return its main fields: container, severity, status, server, time, logs, type, and agent reasoning)
+Fetch one incident by ID and return its main fields: container, severity, status, server, time, logs, type, and agent reasoning
 
 #### Test Type
 - **Integration tests**: API endpoint (`GET /api/incidents/{id}`)  
