@@ -262,7 +262,6 @@ pytest tests/ -v --tb=no
   <img src="https://github.com/user-attachments/assets/0a2113ac-42f7-427a-bbbb-d0a2f1b2e521" width="800"><br>
   <strong>Description:</strong> Full test suite execution with 26 tests passing using pytest.
 </p>
----
 
 # Manual Validation (UI Testing)
 
