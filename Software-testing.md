@@ -252,11 +252,16 @@ pytest tests/ -v --tb=no
 ```
 
 ## Execution Evidence
-<img width="800" src="https://github.com/user-attachments/assets/862db1e3-d472-434f-be8e-2e27ab324b2f" />
-**Description:** Partial test execution showing multiple services and unit tests passing successfully.
 
-<img width="800" src="https://github.com/user-attachments/assets/0a2113ac-42f7-427a-bbbb-d0a2f1b2e521" />
-**Description:** Full test suite execution with 26 tests passing using pytest.
+<p>
+  <img src="https://github.com/user-attachments/assets/862db1e3-d472-434f-be8e-2e27ab324b2f" width="800"><br>
+  <strong>Description:</strong> Partial test execution showing multiple services and unit tests passing successfully.
+</p>
+
+<p>
+  <img src="https://github.com/user-attachments/assets/0a2113ac-42f7-427a-bbbb-d0a2f1b2e521" width="800"><br>
+  <strong>Description:</strong> Full test suite execution with 26 tests passing using pytest.
+</p>
 ---
 
 # Manual Validation (UI Testing)
