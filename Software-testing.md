@@ -2,20 +2,21 @@
 
 - [Executive Summary](#executive-summary)
 - [Automated Tests](#automated-tests)
+  - [Implemented User Stories](#implemented-user-stories)
+  - [Execution Guide](#execution-guide)
+  - [Metrics and Statistics](#metrics-and-statistics)
+  - [Technical Configuration](#technical-configuration)
+  - [Execution Evidence](#execution-evidence)
 - [Manual Validation (UI Testing)](#manual-validation-ui-testing)
-- [Execution Guide](#execution-guide)
-- [Metrics and Statistics](#metrics-and-statistics)
-- [Technical Configuration](#technical-configuration)
-- [Execution Evidence](#execution-evidence)
 
 ---
+
+# Automated Tests
 
 ## Executive Summary
 *(Content here)*
 
 ---
-
-# Automated Tests
 
 ## Implemented User Stories
 
@@ -223,40 +224,39 @@ These tests verify that notifications are sent only when appropriate and that th
 
 ---
 
-# Manual Validation (UI Testing)
-
-### Purpose
-This section describes manual tests performed directly from the user interface to validate that the system behaves correctly from an end-user perspective.
-
-### Approach
-The application is executed locally, and different user flows are tested through the dashboard.  
-These tests complement automated tests by validating visual behavior, navigation, and real-time updates.
-
-### What is validated
-
-- Incident list is displayed correctly in the dashboard  
-- Filters and sorting work as expected in the UI  
-- Incident detail view shows complete and formatted information  
-- Manual incident creation form works properly  
-- Automatic updates appear without page reload (Realtime behavior)  
-- Notifications are displayed for critical and high incidents  
-- Navigation between views works correctly  
-
-### Evidence
-
-Screenshots and/or recordings are captured to demonstrate:
-
-- Correct rendering of data  
-- Proper UI interactions  
-- Real-time updates  
-- Notification behavior  
-
-*(Insert images or links here)*
-
----
-
 ## Execution Guide
+*(Content here)*
+
+## Metrics and Statistics
+*(Content here)*
+
+## Technical Configuration
 *(Content here)*
 
 ## Execution Evidence
 *(Content here)*
+
+---
+
+# Manual Validation (UI Testing)
+
+### Purpose
+This section describes manual tests performed directly from the user interface to validate system behavior from the user's perspective.
+
+### Approach
+The application is executed locally, and key user flows are tested through the dashboard interface.
+
+### What is validated
+
+- Incident list rendering  
+- Filters and sorting behavior  
+- Incident detail visualization  
+- Manual incident creation form  
+- Real-time updates (Supabase Realtime)  
+- Notification display  
+- Navigation between views  
+
+### Evidence
+Screenshots or recordings demonstrating correct behavior.
+
+*(Insert images or links here)*
