@@ -282,6 +282,13 @@ The application is executed locally, and key user flows are tested through the d
 - Navigation between views  
 
 ### Evidence
-Screenshots or recordings demonstrating correct behavior.
 
-*(Insert images or links here)*
+- US-00: User Login
+
+- US-21: User Logout
+
+- US-01: View incident list
+
+- US-03b: Manual incident creation
+
+- US-02: View full incident details
