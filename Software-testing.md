@@ -283,12 +283,21 @@ The application is executed locally, and key user flows are tested through the d
 
 ### Evidence
 
-- US-00: User Login
+**US-00: User Login**
+- Test 1: log in with valid credentials.
+  -Expected Result: The user should successfully log in and be redirected to the dashboard.
 
-- US-21: User Logout
+  -Obtained Result: The user logged in successfully and was redirected to the dashboard without errors.
 
-- US-01: View incident list
 
-- US-03b: Manual incident creation
 
-- US-02: View full incident details
+
+
+
+**US-21: User Logout**
+
+**US-01: View incident list**
+
+**US-03b: Manual incident creation**
+
+**US-02: View full incident details**
