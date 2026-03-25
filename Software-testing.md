@@ -283,40 +283,59 @@ The application is executed locally, and key user flows are tested through the d
 
 ### Evidence
 
-**US-00: User Login**
-- **Test 1:** Log in with valid credentials  
-  - **Expected Result:** The user should successfully log in and be redirected to the dashboard.  
-  - **Obtained Result:** The user logged in successfully and was redirected to the dashboard without errors.  
-  <img src="https://github.com/user-attachments/assets/df07da1a-cea5-4b38-97a5-5ace88b5ebee" style="max-width: 500px; height: auto;">
+## US-00: User Login
 
-- **Test 2:** Log in with invalid credentials  
-  - **Expected Result:** There should be an error message and user may not log in.  
-  - **Obtained Result:** There is an error message.  
-<img width="1919" height="875" alt="annotely_image" src="https://github.com/user-attachments/assets/1b2e3756-a8f8-47e4-942c-ecfb3440f66a" />
+### Test 1: Log in with valid credentials  
+- **Expected Result:** The user should successfully log in and be redirected to the dashboard.  
+- **Obtained Result:** The user logged in successfully and was redirected to the dashboard without errors.  
 
+<img src="https://github.com/user-attachments/assets/df07da1a-cea5-4b38-97a5-5ace88b5ebee" style="max-width: 500px; height: auto;">
 
-**US-21: User Logout**
-- **Test 1:** Log out from the system  
-  - **Expected Result:** The user should be logged out and redirected to the login page.  
-  - **Obtained Result:** The user was logged out successfully and redirected to the login page.
-<img width="1891" height="866" alt="annotely_image (1)" src="https://github.com/user-attachments/assets/3a55113d-0781-465f-b2a4-b74088ec5269" />
+---
 
-**US-01: View incident list**
-- **Test 1:** View incident list with existing data  
-  - **Expected Result:** The system should display a list of incidents with relevant information (e.g., title, status, date).  
-  - **Obtained Result:** The incident list was displayed correctly with all relevant information.  
-<img width="1891" height="866" alt="annotely_image (2)" src="https://github.com/user-attachments/assets/717b374e-03db-415f-9866-e49f0bc452fd" />
+### Test 2: Log in with invalid credentials  
+- **Expected Result:** There should be an error message and user may not log in.  
+- **Obtained Result:** There is an error message.  
 
+<img src="https://github.com/user-attachments/assets/1b2e3756-a8f8-47e4-942c-ecfb3440f66a" style="max-width: 500px; height: auto;">
 
-**US-03b: Manual incident creation**
-- **Test 1:** Create incident with valid data  
-  - **Expected Result:** The system should successfully create a new incident and display it in the incident list.  
-  - **Obtained Result:** The incident was created successfully and appears in the incident list. 
-<img width="1885" height="862" alt="image" src="https://github.com/user-attachments/assets/db3c197d-3782-43de-9ca0-ab0184921512" />
+---
 
-**US-02: View full incident details**
-- **Test 1:** View details of an existing incident  
-  - **Expected Result:** The system should display all detailed information of the selected incident (e.g., description, status, date, related data).  
-  - **Obtained Result:** The system displayed all the detailed information of the selected incident correctly.
-<img width="1883" height="863" alt="image" src="https://github.com/user-attachments/assets/28656be5-7f82-4021-8905-1aaf169b0770" />
+## US-21: User Logout
+
+### Test 1: Log out from the system  
+- **Expected Result:** The user should be logged out and redirected to the login page.  
+- **Obtained Result:** The user was logged out successfully and redirected to the login page.  
+
+<img src="https://github.com/user-attachments/assets/3a55113d-0781-465f-b2a4-b74088ec5269" style="max-width: 500px; height: auto;">
+
+---
+
+## US-01: View Incident List
+
+### Test 1: View incident list with existing data  
+- **Expected Result:** The system should display a list of incidents with relevant information (e.g., title, status, date).  
+- **Obtained Result:** The incident list was displayed correctly with all relevant information.  
+
+<img src="https://github.com/user-attachments/assets/717b374e-03db-415f-9866-e49f0bc452fd" style="max-width: 500px; height: auto;">
+
+---
+
+## US-03b: Manual Incident Creation
+
+### Test 1: Create incident with valid data  
+- **Expected Result:** The system should successfully create a new incident and display it in the incident list.  
+- **Obtained Result:** The incident was created successfully and appears in the incident list.  
+
+<img src="https://github.com/user-attachments/assets/db3c197d-3782-43de-9ca0-ab0184921512" style="max-width: 500px; height: auto;">
+
+---
+
+## US-02: View Full Incident Details
+
+### Test 1: View details of an existing incident  
+- **Expected Result:** The system should display all detailed information of the selected incident (e.g., description, status, date, related data).  
+- **Obtained Result:** The system displayed all the detailed information of the selected incident correctly.  
+
+<img src="https://github.com/user-attachments/assets/28656be5-7f82-4021-8905-1aaf169b0770" style="max-width: 500px; height: auto;">
 
