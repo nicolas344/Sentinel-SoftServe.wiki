@@ -21,8 +21,6 @@
 - **Framework:** pytest 8.4.2  
 - **Python:** 3.12.3  
 
----
-
 ## Code Location
 
 - **Test Branch:** `test/feature-tests`  
@@ -35,8 +33,6 @@
 ---
 
 ## Implemented User Stories
-
----
 
 ## US-01 — View incident list
 
