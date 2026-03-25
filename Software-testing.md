@@ -227,12 +227,6 @@ These tests verify that notifications are sent only when appropriate and that th
 ## Execution Guide
 *(Content here)*
 
-## Metrics and Statistics
-*(Content here)*
-
-## Technical Configuration
-*(Content here)*
-
 ## Execution Evidence
 *(Content here)*
 
