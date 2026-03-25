@@ -14,7 +14,23 @@
 # Automated Tests
 
 ## Executive Summary
-*(Content here)*
+
+- **Total Tests:** 26 automated  
+- **Success Rate:** 100% (26/26 passed)  
+- **Execution Time:** ~0.81 seconds  
+- **Framework:** pytest 8.4.2  
+- **Python:** 3.12.3  
+
+---
+
+## Code Location
+
+- **Test Branch:** `test/feature-tests`  
+- **Path:** `/sentinel-softserve/tests/`  
+
+> **Note:**  
+> This documentation describes the implemented tests.  
+> All executable code is located in the `test` branch of the repository.
 
 ---
 
