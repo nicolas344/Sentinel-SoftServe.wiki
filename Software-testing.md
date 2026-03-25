@@ -337,5 +337,5 @@ The application is executed locally, and key user flows are tested through the d
 - **Expected Result:** The system should display all detailed information of the selected incident (e.g., description, status, date, related data).  
 - **Obtained Result:** The system displayed all the detailed information of the selected incident correctly.  
 
-<img src="https://github.com/user-attachments/assets/28656be5-7f82-4021-8905-1aaf169b0770" style="max-width: 500px; height: auto;">
+<img src="https://github.com/user-attachments/assets/c02bc518-b08c-4118-9f56-070a4ad4c828" style="max-width: 500px; height: auto;">
 
