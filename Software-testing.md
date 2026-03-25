@@ -286,13 +286,13 @@ The application is executed locally, and key user flows are tested through the d
 **US-00: User Login**
 - Test 1: log in with valid credentials.
   - Expected Result: The user should successfully log in and be redirected to the dashboard.
-
   - Obtained Result: The user logged in successfully and was redirected to the dashboard without errors.
+<img width="1910" height="931" alt="image" src="https://github.com/user-attachments/assets/df07da1a-cea5-4b38-97a5-5ace88b5ebee" />
 
-
-
-
-
+- Test 2: log in with invalid credentials.
+  - Expected Result: There should be an error message and user may not log in.
+  - Obtained Result: There is an error message.
+<img width="1919" height="936" alt="image" src="https://github.com/user-attachments/assets/47d6f4b7-6579-4bed-a17b-8b00669b7ac5" />
 
 **US-21: User Logout**
 
