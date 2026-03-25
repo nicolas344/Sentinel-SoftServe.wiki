@@ -285,9 +285,9 @@ The application is executed locally, and key user flows are tested through the d
 
 **US-00: User Login**
 - Test 1: log in with valid credentials.
-  -Expected Result: The user should successfully log in and be redirected to the dashboard.
+  - Expected Result: The user should successfully log in and be redirected to the dashboard.
 
-  -Obtained Result: The user logged in successfully and was redirected to the dashboard without errors.
+  - Obtained Result: The user logged in successfully and was redirected to the dashboard without errors.
 
 
 
