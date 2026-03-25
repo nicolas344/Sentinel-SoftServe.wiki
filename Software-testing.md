@@ -225,10 +225,25 @@ These tests verify that notifications are sent only when appropriate and that th
 ---
 
 ## Execution Guide
-*(Content here)*
+## Execution Steps
+
+1. **Install project and test dependencies**
+
+```bash
+python -m pip install -r Backend/requirements.txt
+python -m pip install -r requirements-test.txt
+```
+
+2. **Run all tests**
+
+```bash
+pytest tests/ -v --tb=no
+```
 
 ## Execution Evidence
-*(Content here)*
+<img width="1816" height="854" alt="Captura de pantalla 2026-03-24 193348" src="https://github.com/user-attachments/assets/862db1e3-d472-434f-be8e-2e27ab324b2f" />
+
+<img width="1804" height="661" alt="Captura de pantalla 2026-03-24 193609" src="https://github.com/user-attachments/assets/0a2113ac-42f7-427a-bbbb-d0a2f1b2e521" />
 
 ---
 
