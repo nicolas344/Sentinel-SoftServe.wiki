@@ -35,6 +35,7 @@ Sprint 1 focuses on starting the product implementation and delivering the first
 
 
 ### Presentation Slides
+[Sprint 01 Slides (Canva)](https://www.canva.com/design/DAHE4e6dVEI/Nle7cyP-BhpSdbR5qaDsVA/edit)
 
 ### Meetings
 [Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
