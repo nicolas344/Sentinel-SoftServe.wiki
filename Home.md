@@ -45,26 +45,23 @@ Sprint 1 focuses on starting the product implementation and delivering the first
 
 ## Sprint 02 – MVP version 2
 
-Sprint 2 focuses on iterating and improving the product implementation. At this stage, substantial development progress is expected, along with stronger validation through automated testing and usability planning.
+Sprint 2 focuses on iterating and improving the product implementation. At this stage, substantial development progress is expected, along with validation through automated testing and usability planning.
 
-In this sprint, the team must also deliver the second version of the Business Case, including financial analysis and risk management.
+This sprint includes the development of the MVP V2, the second version of the Business Case (focused on Financial Analysis and Risk Management), and the definition of testing strategies.
 
 ### Documentation
-- [Business Description](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Business-Description)
-- [Market Analysis](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Market-Analysis)
-- [Product or Service](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Product-or-Service)
 - [Financial Analysis](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Financial-Analysis)
 - [Risk Management](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Risk-Management)
 - [Software Testing](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Software-testing)
 - [Automated Testing](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Automated-Testing)
-- [Software Quality](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Software-Quality)
-- [Usability Testing](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Usability-Testing)
+- [Usability Testing Protocol](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Usability-Testing)
 
 ### Presentation Slides
 [Sprint 02 Slides (Canva)](https://canva.link/90o39iw6hz3gha7)
 
 ### Meetings
 [Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
+
 ---
 ## Team Members
 
