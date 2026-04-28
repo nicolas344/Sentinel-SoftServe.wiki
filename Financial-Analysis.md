@@ -1,6 +1,6 @@
-# 4. Finances
+# Finances
 
-## 4.1 Pre-Operation Budget
+## Pre-Operation Budget
 
 The following table presents the estimated budget required to develop Sentinel and bring it to market.
 
@@ -25,7 +25,7 @@ The following table presents the estimated budget required to develop Sentinel a
 
 ---
 
-## 4.2 Operating Budget
+## Operating Budget
 
 Once the MVP is developed, the following costs apply to distribution, sales, and ongoing operation of the product.
 
