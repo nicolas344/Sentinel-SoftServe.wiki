@@ -12,8 +12,9 @@ Risk management is essential for Sentinel because the project combines AI reason
 | R6 | Loss of incident context | Sentinel may lose important information about the current incident, such as previous actions, evidence, or current phase. |
 | R7 | Irrelevant runbook retrieval | The knowledge base may return outdated or unrelated runbooks, reducing the quality of the recommendation. |
 | R8 | Unauthorized access to incident data | Sensitive operational information, such as logs or incident details, may be exposed if access control is not properly implemented. |
-| R9 | Dependency on external AI services | If the LLM provider becomes unavailable, slow, or changes its limits, Sentinel’s reasoning process may be affected. |
+| R9 | External AI service outage | The LLM provider (OpenAI) may experience a full outage or enforce rate limits that completely block Sentinel's reasoning pipeline, making the system unable to classify or analyze any incident. |
 | R10 | Sprint delay due to technical complexity | The integration of multiple components may increase development complexity and delay Sprint 2 deliverables. |
+| R11 | API key exposure | OpenAI or Supabase credentials accidentally committed to the repository or leaked through logs may result in unauthorized usage, financial loss, or a data breach. |
 
 ---
 
@@ -22,9 +23,9 @@ Risk management is essential for Sentinel because the project combines AI reason
 | Probability / Impact | Negligible | Marginal | Moderate | Critical | Catastrophic |
 |---|---|---|---|---|---|
 | Certain |  |  |  |  |  |
-| Very Likely |  | R3 | R10 |  |  |
+| Very Likely |  | R3 | R10 |  | R9 |
 | Possible |  |  | R1, R2, R7 | R4, R5, R6 |  |
-| Unlikely |  |  |  | R8, R9 |  |
+| Unlikely |  |  |  | R8, R11 |  |
 | Rare |  |  |  |  |  |
 
 ---
@@ -41,8 +42,9 @@ Risk management is essential for Sentinel because the project combines AI reason
 | R6 | Possible | Critical | Moderate Risk |
 | R7 | Possible | Moderate | Moderate Risk |
 | R8 | Unlikely | Critical | Moderate Risk |
-| R9 | Unlikely | Critical | Moderate Risk |
+| R9 | Very Likely | Catastrophic | Extreme Risk |
 | R10 | Very Likely | Moderate | Moderate Risk |
+| R11 | Unlikely | Critical | Moderate Risk |
 
 ---
 
@@ -79,8 +81,9 @@ I = Informed
 | R6 | Loss of incident context | Store the incident state after each workflow phase, including evidence, actions, decisions, and current status. |
 | R7 | Irrelevant runbook retrieval | Review and organize runbook content before indexing it, and test the knowledge base with sample incidents. |
 | R8 | Unauthorized access to incident data | Use authentication, role-based access control, secure environment variables, and avoid exposing secrets in the repository. |
-| R9 | Dependency on external AI services | Define a fallback mode where the system still shows collected evidence and allows manual incident handling if the AI service fails. |
+| R9 | External AI service outage | Define a fallback mode that keeps collected evidence visible and allows manual incident handling when OpenAI is unavailable. Monitor the OpenAI status page and configure backend alerts for API failures. |
 | R10 | Sprint delay due to technical complexity | Prioritize core MVP features, divide tasks into smaller issues, and review blockers during sprint meetings. |
+| R11 | API key exposure | Add `.env` and `.env.local` to `.gitignore`. Enable GitHub secret scanning on the repository. Rotate any exposed keys immediately and audit all commits before merging to main. |
 
 ---
 
