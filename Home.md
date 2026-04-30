@@ -52,7 +52,7 @@ This sprint includes the development of the MVP V2, the second version of the Bu
 ### Documentation
 - [Financial Analysis](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Financial-Analysis)
 - [Risk Management](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Risk-Management)
-- [Software Testing](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Software-testing)
+- [Software Testing](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Software-testing_2)
 - [Automated Testing](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Automated-Testing)
 - [Usability Testing Protocol](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Usability-Testing)
 
