@@ -63,6 +63,16 @@ This sprint includes the development of the MVP V2, the second version of the Bu
 [Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
 
 ---
+
+## Sprint 3 – Final Product
+
+This sprint focuses on concluding and polishing the Sentinel product. The main goal is to deliver the final version of the MVP, complete the business case, execute usability tests, document the user manual, and deploy the application in a public cloud environment.
+
+### Documentation
+- [Project Viability]
+
+---
+
 ## Team Members
 
 - **Nicolas Rico Montesino** — [nicolas344](https://github.com/nicolas344)
