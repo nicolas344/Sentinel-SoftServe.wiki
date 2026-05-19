@@ -42,7 +42,7 @@ The financial case for Sentinel is grounded in industry-reported data on the cos
 
 Sentinel directly targets that 43% by automating evidence collection, root cause analysis, and action proposal, while keeping the engineer in control of the final decision. A conservative **40% reduction in MTTR** translates to saving approximately **$62,000–$78,000 USD per major incident avoided or accelerated**.
 
-At an operational cost of **~$10–12 USD/month (~$120–144 USD/year)**, the system pays for itself by preventing or accelerating the resolution of a single significant incident per year.
+At an operational cost of $10–12 USD/month (~$120–144 USD/year)**, the system pays for itself by preventing or accelerating the resolution of a single significant incident per year.
 
 ### Risk Considerations
 
