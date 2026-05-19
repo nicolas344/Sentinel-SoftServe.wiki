@@ -74,6 +74,7 @@ This sprint focuses on concluding and polishing the Sentinel product. The main g
 [Sprint 03 Slides (Canva)](https://canva.link/f2shmmm4d063y2v)
 ### Meetings
 [Meetings with the team](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Meetings)
+
 ---
 
 ## Team Members
