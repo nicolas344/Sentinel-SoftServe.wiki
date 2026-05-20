@@ -299,5 +299,3 @@ When an incident reaches **Resolved** status, Sentinel automatically generates a
 > Sentinel will never execute commands outside this list. The system's guardrails block any unauthorized action before it reaches your approval screen.
 
 ---
-
-*Sentinel v2 User Manual — Sprint 3 · Client: SoftServe*
