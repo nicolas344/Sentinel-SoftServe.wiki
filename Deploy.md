@@ -8,6 +8,7 @@ Sentinel is deployed on **Render** using two separate services: a Python backend
 
 ---
 <img width="1461" height="788" alt="image" src="https://github.com/user-attachments/assets/9f4ae8bc-25d5-4184-9a55-14c0f01a343c" />
+<img width="1468" height="269" alt="image" src="https://github.com/user-attachments/assets/c6600075-e441-437b-b99a-0534eb561595" />
 
 
 ## Architecture
