@@ -22,7 +22,8 @@
 
 ## 1. Acceso al sistema
 
-![Login](screenshots/01-login.png)
+![Login](
+<img width="640" height="763" alt="2026-05-20_09-16-17" src="https://github.com/user-attachments/assets/473e1a60-f9c0-40ee-854f-129d352725be" />)
 
 Al abrir Sentinel verás la pantalla de inicio de sesión.
 
