@@ -22,8 +22,7 @@
 
 ## 1. Acceso al sistema
 
-![Login](
-<img width="640" height="763" alt="2026-05-20_09-16-17" src="https://github.com/user-attachments/assets/473e1a60-f9c0-40ee-854f-129d352725be" />)
+<img width="640" height="763" alt="2026-05-20_09-16-17" src="https://github.com/user-attachments/assets/af76cd5c-18c2-4fa8-a58c-dea1d06263bd" />
 
 Al abrir Sentinel verás la pantalla de inicio de sesión.
 
@@ -44,7 +43,7 @@ La página de configuración (`/setup`) tiene cuatro pestañas. Accede a ella de
 
 ### 2.1 Pestaña Integraciones
 
-![Setup - Integraciones](screenshots/02-setup-integraciones.png)
+<img width="1465" height="824" alt="image" src="https://github.com/user-attachments/assets/90ed8b14-118c-4a51-b882-6f8b55dd1fe6" />
 
 Esta pestaña muestra el estado de todos los servicios que Sentinel necesita para funcionar.
 
@@ -67,7 +66,7 @@ Esta pestaña muestra el estado de todos los servicios que Sentinel necesita par
 
 ### 2.2 Pestaña Labs del Agente
 
-![Setup - Labs](screenshots/03-setup-labs.png)
+<img width="1458" height="839" alt="image" src="https://github.com/user-attachments/assets/fb68e80e-2be9-4d3e-a811-86a5c9a8b4a2" />
 
 Muestra los 5 pasos que sigue el agente IA para procesar cada incidente en secuencia.
 
@@ -83,7 +82,7 @@ Muestra los 5 pasos que sigue el agente IA para procesar cada incidente en secue
 
 ### 2.3 Pestaña Métricas
 
-![Setup - Métricas](screenshots/04-setup-metricas.png)
+<img width="1462" height="599" alt="image" src="https://github.com/user-attachments/assets/3bc86c48-4285-40e5-8910-177c41f407c9" />
 
 Resumen histórico del desempeño del sistema sobre los últimos 200 incidentes.
 
@@ -96,7 +95,7 @@ Resumen histórico del desempeño del sistema sobre los últimos 200 incidentes.
 
 ### 2.4 Pestaña Guía de inicio
 
-![Setup - Guía](screenshots/05-setup-guia.png)
+<img width="1461" height="653" alt="image" src="https://github.com/user-attachments/assets/ecba97d7-4cab-483a-8995-e72635ea6998" />
 
 Checklist para poner Sentinel en funcionamiento por primera vez:
 
@@ -109,7 +108,7 @@ Checklist para poner Sentinel en funcionamiento por primera vez:
 
 ## 3. Dashboard — Vista principal
 
-![Dashboard](screenshots/06-dashboard.png)
+<img width="1466" height="836" alt="image" src="https://github.com/user-attachments/assets/b9d504ea-f646-40e3-b088-cc8541b556c8" />
 
 El Dashboard es la pantalla central de operación. Se divide en dos paneles:
 
@@ -140,7 +139,7 @@ Al hacer clic en un incidente de la lista, el panel derecho muestra toda la info
 
 ### 4.1 Cabecera del incidente
 
-![Detalle del incidente](screenshots/07-detalle-incidente.png)
+<img width="1467" height="834" alt="image" src="https://github.com/user-attachments/assets/8042dff7-b24b-4b61-ad06-b57331fc9cf3" />
 
 La parte superior del panel muestra:
 
@@ -163,7 +162,7 @@ El panel derecho muestra el análisis del agente IA:
 
 ### 4.3 Pestaña Métricas
 
-![Métricas del incidente](screenshots/08-metricas.png)
+<img width="1468" height="839" alt="image" src="https://github.com/user-attachments/assets/68228a2b-e9fc-48d5-9038-26c5f80b9965" />
 
 Muestra las métricas del contenedor o base de datos afectada en el momento del incidente:
 - **Memoria**: uso actual vs. límite configurado, con barra de progreso (verde → amarillo → rojo)
@@ -179,7 +178,7 @@ Muestra las métricas del contenedor o base de datos afectada en el momento del 
 
 Este es el momento más importante del flujo. Cuando el agente termina su análisis y propone una acción, aparece un banner prominente en el panel central.
 
-![Banner de aprobación](screenshots/09-aprobacion.png)
+<img width="794" height="422" alt="2026-05-20_09-23-16" src="https://github.com/user-attachments/assets/03809983-5050-47ea-9c54-743a2a2fe702" />
 
 ### Qué muestra el banner:
 
@@ -203,7 +202,7 @@ Este es el momento más importante del flujo. Cuando el agente termina su análi
 
 Si detectas un problema que Prometheus aún no ha alertado, puedes crear un incidente manualmente.
 
-![Modal nuevo incidente](screenshots/10-nuevo-incidente.png)
+<img width="493" height="661" alt="image" src="https://github.com/user-attachments/assets/14a78e9f-0622-4af0-b521-95528d9b00bb" />
 
 **Pasos:**
 1. Haz clic en el botón **"+ Nuevo"** en la parte superior del panel izquierdo.
@@ -223,7 +222,7 @@ Si detectas un problema que Prometheus aún no ha alertado, puedes crear un inci
 
 La pestaña **Runbooks** del panel derecho muestra el conocimiento histórico relevante para el incidente actual.
 
-![Runbooks](screenshots/11-runbooks.png)
+<img width="386" height="781" alt="image" src="https://github.com/user-attachments/assets/9c044303-2945-4401-97d8-1448fcd67b49" />
 
 **Runbooks relevantes:**
 - El agente busca en ChromaDB los runbooks más similares al tipo de incidente detectado
@@ -240,6 +239,8 @@ La pestaña **Runbooks** del panel derecho muestra el conocimiento histórico re
 ---
 
 ## 8. Exportar el post-mortem
+
+<img width="530" height="316" alt="image" src="https://github.com/user-attachments/assets/c381af57-4266-4aba-9c1b-9ddc6e66bd01" />
 
 Cuando un incidente llega a estado **Resuelto**, Sentinel genera automáticamente un documento de post-mortem.
 
