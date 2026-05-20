@@ -70,6 +70,8 @@ This sprint focuses on concluding and polishing the Sentinel product. The main g
 
 ### Documentation
 - [Project Viability](https://github.com/nicolas344/Sentinel-SoftServe/wiki/Project-Viability)
+- [Usability Testing]()
+- [Deployment]()
 - [User Manual](https://github.com/nicolas344/Sentinel-SoftServe/wiki/User-Manual)
 ### Presentation Slides
 [Sprint 03 Slides (Canva)](https://canva.link/f2shmmm4d063y2v)
