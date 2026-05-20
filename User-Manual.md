@@ -22,7 +22,7 @@
 
 ## 1. Logging In
 
-<img src="screenshots/01-login.png" width="480" />
+<img src="https://github.com/user-attachments/assets/af76cd5c-18c2-4fa8-a58c-dea1d06263bd" alt="2026-05-20_09-16-17" width="420" />
 
 When you open Sentinel, you will see the login screen.
 
@@ -43,7 +43,7 @@ The configuration page (`/setup`) has four tabs. Access it from any screen by cl
 
 ### 2.1 Integrations Tab
 
-<img src="screenshots/02-setup-integraciones.png" width="800" />
+<img src="https://github.com/user-attachments/assets/90ed8b14-118c-4a51-b882-6f8b55dd1fe6" alt="image" width="750" />
 
 This tab shows the status of all services Sentinel depends on to function.
 
@@ -66,7 +66,7 @@ This tab shows the status of all services Sentinel depends on to function.
 
 ### 2.2 Agent Labs Tab
 
-<img src="screenshots/03-setup-labs.png" width="800" />
+<img src="https://github.com/user-attachments/assets/fb68e80e-2be9-4d3e-a811-86a5c9a8b4a2" alt="image" width="750" />
 
 Shows the 5 sequential steps the AI agent follows to process every incident.
 
@@ -82,7 +82,7 @@ Shows the 5 sequential steps the AI agent follows to process every incident.
 
 ### 2.3 Metrics Tab
 
-<img src="screenshots/04-setup-metricas.png" width="800" />
+<img src="https://github.com/user-attachments/assets/3bc86c48-4285-40e5-8910-177c41f407c9" alt="image" width="750" />
 
 Historical summary of system performance over the last 200 incidents.
 
@@ -95,7 +95,7 @@ Historical summary of system performance over the last 200 incidents.
 
 ### 2.4 Getting Started Tab
 
-<img src="screenshots/05-setup-guia.png" width="800" />
+<img src="https://github.com/user-attachments/assets/ecba97d7-4cab-483a-8995-e72635ea6998" alt="image" width="750" />
 
 Checklist to get Sentinel running for the first time:
 
@@ -108,7 +108,7 @@ Checklist to get Sentinel running for the first time:
 
 ## 3. Dashboard — Main View
 
-<img src="screenshots/06-dashboard.png" width="800" />
+<img src="https://github.com/user-attachments/assets/b9d504ea-f646-40e3-b088-cc8541b556c8" alt="image" width="750" />
 
 The Dashboard is the central operations screen. It is divided into two panels:
 
@@ -139,7 +139,7 @@ Clicking an incident in the list opens the full detail view in the right panel.
 
 ### 4.1 Incident Header
 
-<img src="screenshots/07-detalle-incidente.png" width="800" />
+<img src="https://github.com/user-attachments/assets/8042dff7-b24b-4b61-ad06-b57331fc9cf3" alt="image" width="750" />
 
 The top of the panel shows:
 
@@ -150,6 +150,8 @@ The top of the panel shows:
 5. **Date and time** the incident was created
 
 ### 4.2 Agent Panel (Agent tab)
+
+<img src="https://github.com/user-attachments/assets/68228a2b-e9fc-48d5-9038-26c5f80b9965" alt="image" width="750" />
 
 The right panel displays the AI agent's analysis:
 
@@ -162,7 +164,7 @@ The right panel displays the AI agent's analysis:
 
 ### 4.3 Metrics Tab
 
-<img src="screenshots/08-metricas.png" width="800" />
+<img src="https://github.com/user-attachments/assets/03809983-5050-47ea-9c54-743a2a2fe702" alt="2026-05-20_09-23-16" width="750" />
 
 Shows the metrics of the affected container or database at the time of the incident:
 - **Memory**: current usage vs. configured limit, with a color-coded progress bar (green → amber → red)
@@ -178,7 +180,7 @@ Shows the metrics of the affected container or database at the time of the incid
 
 This is the most critical moment in the workflow. When the agent finishes its analysis and proposes an action, a prominent banner appears in the center panel.
 
-<img src="screenshots/09-aprobacion.png" width="800" />
+<img src="https://github.com/user-attachments/assets/14a78e9f-0622-4af0-b521-95528d9b00bb" alt="image" width="420" />
 
 **What the banner shows:**
 
@@ -192,7 +194,7 @@ This is the most critical moment in the workflow. When the agent finishes its an
 | ⏱ **Postpone 30min** | Delays execution by 30 minutes. Useful if there is a change window in progress. |
 | ✓ **Approve and execute** | The system executes the command immediately and verifies the result. |
 
-> **Before approving:** read the full command. Make sure the target container or resource (`test-e2e-container`) is correct. Sentinel only proposes commands from the approved whitelist (`docker restart`, `docker logs`, `podman restart`, `kubectl rollout restart`, `pg_cancel_backend`, etc.) — never destructive commands.
+> **Before approving:** read the full command. Make sure the target container or resource is correct. Sentinel only proposes commands from the approved whitelist (`docker restart`, `docker logs`, `podman restart`, `kubectl rollout restart`, `pg_cancel_backend`, etc.) — never destructive commands.
 
 > After clicking **"Approve and execute"**, the status changes to `Executing solution` and within seconds you will see the execution result and whether the service recovered.
 
@@ -202,7 +204,7 @@ This is the most critical moment in the workflow. When the agent finishes its an
 
 If you detect a problem that Prometheus has not yet alerted on, you can create an incident manually.
 
-<img src="screenshots/10-nuevo-incidente.png" width="480" />
+<img src="https://github.com/user-attachments/assets/9c044303-2945-4401-97d8-1448fcd67b49" alt="image" width="420" />
 
 **Steps:**
 1. Click the **"+ Nuevo"** (New) button at the top of the left panel.
@@ -222,7 +224,7 @@ If you detect a problem that Prometheus has not yet alerted on, you can create a
 
 The **Runbooks** tab in the right panel shows relevant historical knowledge for the current incident.
 
-<img src="screenshots/11-runbooks.png" width="800" />
+<img src="https://github.com/user-attachments/assets/c381af57-4266-4aba-9c1b-9ddc6e66bd01" alt="image" width="750" />
 
 **Relevant runbooks:**
 - The agent searches ChromaDB for the runbooks most similar to the detected incident type
