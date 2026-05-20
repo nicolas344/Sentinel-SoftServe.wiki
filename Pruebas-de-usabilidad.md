@@ -100,11 +100,11 @@ Average duration:
 
 | Hypothesis | Result |
 |---|---|
-| H1 — Critical incidents can be identified quickly | ✅ Confirmed |
-| H2 — Users understand the root cause without documentation | ✅ Confirmed |
-| H3 — Approval flow generates confidence | ⚠️ Partially confirmed |
-| H4 — Users can create incidents without training | ✅ Confirmed |
-| H5 — Secondary flows are discoverable | ❌ Not confirmed |
+| H1 — Critical incidents can be identified quickly |  Confirmed |
+| H2 — Users understand the root cause without documentation |  Confirmed |
+| H3 — Approval flow generates confidence |  Partially confirmed |
+| H4 — Users can create incidents without training |  Confirmed |
+| H5 — Secondary flows are discoverable |  Not confirmed |
 
 ---
 
@@ -438,7 +438,7 @@ Target defined in protocol:
 ≥ 7
 
 Result:
-✅ Target achieved
+ Target achieved
 
 ---
 
