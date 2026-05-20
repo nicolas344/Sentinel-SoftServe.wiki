@@ -1,295 +1,295 @@
-# Manual de Usuario — Sentinel
+# User Manual — Sentinel
 
-**Sentinel** es un co-piloto de IA para ingenieros DevOps/SRE. Detecta incidentes automáticamente, los analiza con un agente de inteligencia artificial, propone una acción correctiva y te pide aprobación antes de ejecutar cualquier cosa. Tú siempre tienes el control.
+**Sentinel** is an AI-powered co-pilot for DevOps/SRE engineers. It automatically detects incidents, analyzes them with an AI agent, proposes a corrective action, and asks for your approval before executing anything. You are always in control.
 
-> **Público objetivo:** Ingeniero DevOps o SRE responsable de responder incidentes en producción.
-
----
-
-## Tabla de contenido
-
-1. [Acceso al sistema](#1-acceso-al-sistema)
-2. [Configuración y verificación del sistema](#2-configuración-y-verificación-del-sistema)
-3. [Dashboard — Vista principal](#3-dashboard--vista-principal)
-4. [Entender un incidente](#4-entender-un-incidente)
-5. [Aprobar, rechazar o posponer una acción](#5-aprobar-rechazar-o-posponer-una-acción)
-6. [Crear un incidente manualmente](#6-crear-un-incidente-manualmente)
-7. [Runbooks e incidentes similares](#7-runbooks-e-incidentes-similares)
-8. [Exportar el post-mortem](#8-exportar-el-post-mortem)
-9. [Referencia rápida](#9-referencia-rápida)
+> **Target audience:** DevOps or SRE engineer responsible for responding to production incidents.
 
 ---
 
-## 1. Acceso al sistema
+## Table of Contents
 
-![Login](screenshots/01-login.png)
-
-Al abrir Sentinel verás la pantalla de inicio de sesión.
-
-**Pasos:**
-1. Ingresa tu **email** institucional en el campo superior.
-2. Ingresa tu **contraseña** en el campo inferior.
-3. Haz clic en **"Iniciar sesión"**.
-
-> Si es tu primera vez usando Sentinel, haz clic en el enlace **"Ver guía de configuración"** al pie de la pantalla. Te llevará a la página de configuración donde puedes verificar que todos los servicios estén activos antes de comenzar.
-
-> El logo de **SoftServe** confirma que estás en la instancia correcta del sistema.
+1. [Logging In](#1-logging-in)
+2. [System Configuration & Health Check](#2-system-configuration--health-check)
+3. [Dashboard — Main View](#3-dashboard--main-view)
+4. [Understanding an Incident](#4-understanding-an-incident)
+5. [Approving, Rejecting, or Postponing an Action](#5-approving-rejecting-or-postponing-an-action)
+6. [Creating an Incident Manually](#6-creating-an-incident-manually)
+7. [Runbooks & Similar Incidents](#7-runbooks--similar-incidents)
+8. [Exporting the Post-Mortem](#8-exporting-the-post-mortem)
+9. [Quick Reference](#9-quick-reference)
 
 ---
 
-## 2. Configuración y verificación del sistema
+## 1. Logging In
 
-La página de configuración (`/setup`) tiene cuatro pestañas. Accede a ella desde cualquier pantalla haciendo clic en **"Sistema"** en la barra superior del Dashboard.
+<img src="screenshots/01-login.png" width="480" />
 
-### 2.1 Pestaña Integraciones
+When you open Sentinel, you will see the login screen.
 
-![Setup - Integraciones](screenshots/02-setup-integraciones.png)
+**Steps:**
+1. Enter your institutional **email** in the top field.
+2. Enter your **password** in the bottom field.
+3. Click **"Iniciar sesión"** (Sign in).
 
-Esta pestaña muestra el estado de todos los servicios que Sentinel necesita para funcionar.
+> If this is your first time using Sentinel, click the **"Ver guía de configuración"** (Setup guide) link at the bottom of the screen. It will take you to the configuration page where you can verify all services are active before you begin.
 
-| Indicador | Significado |
+> The **SoftServe** logo at the bottom confirms you are on the correct instance of the system.
+
+---
+
+## 2. System Configuration & Health Check
+
+The configuration page (`/setup`) has four tabs. Access it from any screen by clicking **"Sistema"** (System) in the top navigation bar of the Dashboard.
+
+### 2.1 Integrations Tab
+
+<img src="screenshots/02-setup-integraciones.png" width="800" />
+
+This tab shows the status of all services Sentinel depends on to function.
+
+| Indicator | Meaning |
 |---|---|
-| ● Verde + "Conectado Xms" | El servicio responde correctamente |
-| ● Rojo + mensaje de error | El servicio está caído o inaccesible |
+| ● Green + "Conectado Xms" | The service is responding correctly |
+| ● Red + error message | The service is down or unreachable |
 
-**Servicios monitoreados:**
-- **Prometheus** — recolecta métricas de los contenedores
-- **Loki** — almacena y sirve los logs
-- **ChromaDB** — base de conocimiento del agente (runbooks)
-- **Alertmanager** — recibe y enruta las alertas automáticas
-- **LangFuse** — registra las trazas del agente IA
-- **Supabase** — base de datos y autenticación
+**Monitored services:**
+- **Prometheus** — collects container and server metrics
+- **Loki** — stores and serves logs
+- **ChromaDB** — agent knowledge base (runbooks)
+- **Alertmanager** — receives and routes automatic alerts
+- **LangFuse** — records AI agent traces for observability
+- **Supabase** — database and authentication
 
-> Si algún indicador aparece en rojo, Sentinel puede seguir funcionando en modo degradado, pero algunas funciones estarán limitadas. Soluciona el problema antes de una sesión crítica.
+> If any indicator turns red, Sentinel can still operate in degraded mode, but some features will be limited. Resolve the issue before a critical on-call session.
 
-> La barra superior del header muestra el estado global en tiempo real sin necesidad de abrir esta pestaña.
+> The header bar shows the overall system status in real time — no need to open this tab to check.
 
-### 2.2 Pestaña Labs del Agente
+### 2.2 Agent Labs Tab
 
-![Setup - Labs](screenshots/03-setup-labs.png)
+<img src="screenshots/03-setup-labs.png" width="800" />
 
-Muestra los 5 pasos que sigue el agente IA para procesar cada incidente en secuencia.
+Shows the 5 sequential steps the AI agent follows to process every incident.
 
-| Lab | Función | Duración aprox. |
+| Lab | Function | Approx. Duration |
 |---|---|---|
-| 1 — Alert Intake | Clasifica el tipo de incidente con el LLM | ~5s |
-| 2 — Investigation | El agente especializado recopila evidencia con herramientas read-only | ~15–30s |
-| 3 — Decision & Planning | Propone la acción correctiva validada contra la lista blanca | ~5s |
-| 4 — Action & Verification | Ejecuta la acción aprobada y verifica el resultado | ~10–20s |
-| 5 — Post-Incident | Genera el post-mortem y actualiza la memoria episódica | ~5s |
+| 1 — Alert Intake | Classifies the incident type using the LLM | ~5s |
+| 2 — Investigation | The specialist agent collects evidence with read-only tools | ~15–30s |
+| 3 — Decision & Planning | Proposes a corrective action validated against the command whitelist | ~5s |
+| 4 — Action & Verification | Executes the approved action and verifies the result | ~10–20s |
+| 5 — Post-Incident | Generates the post-mortem and updates the episodic memory | ~5s |
 
-> Esta vista es especialmente útil para explicar al equipo cómo funciona el sistema por dentro.
+> This view is especially useful for explaining to your team how the system works internally.
 
-### 2.3 Pestaña Métricas
+### 2.3 Metrics Tab
 
-![Setup - Métricas](screenshots/04-setup-metricas.png)
+<img src="screenshots/04-setup-metricas.png" width="800" />
 
-Resumen histórico del desempeño del sistema sobre los últimos 200 incidentes.
+Historical summary of system performance over the last 200 incidents.
 
-- **Total incidentes** — cuántos ha procesado Sentinel
-- **Resueltos** — cantidad y porcentaje de tasa de resolución
-- **MTTR promedio** — tiempo medio desde la detección hasta la ejecución de la solución
-- **Activos ahora** — incidentes en curso y cuántos fallaron
-- **Por severidad** — distribución visual de incidentes por nivel
-- **Tipo más frecuente** — el tipo de fallo más recurrente en el sistema
+- **Total incidents** — how many Sentinel has processed
+- **Resolved** — count and percentage resolution rate
+- **Average MTTR** — mean time from detection to action execution
+- **Active now** — ongoing incidents and how many failed
+- **By severity** — visual distribution of incidents by level
+- **Most frequent type** — the most recurring failure type in the system
 
-### 2.4 Pestaña Guía de inicio
+### 2.4 Getting Started Tab
 
-![Setup - Guía](screenshots/05-setup-guia.png)
+<img src="screenshots/05-setup-guia.png" width="800" />
 
-Checklist para poner Sentinel en funcionamiento por primera vez:
+Checklist to get Sentinel running for the first time:
 
-1. Ejecutar `docker compose up -d` para levantar todo el stack
-2. Verificar que todos los indicadores en la pestaña **Integraciones** estén verdes
-3. Cargar los runbooks en ChromaDB ejecutando `python Backend/scripts/seed_chromadb.py` (solo una vez)
-4. Ir al Dashboard — Sentinel comenzará a detectar incidentes automáticamente
+1. Run `docker compose up -d` to start the full stack
+2. Verify all indicators in the **Integrations** tab are green
+3. Load runbooks into ChromaDB by running `python Backend/scripts/seed_chromadb.py` (only once)
+4. Go to the Dashboard — Sentinel will start detecting incidents automatically
 
 ---
 
-## 3. Dashboard — Vista principal
+## 3. Dashboard — Main View
 
-![Dashboard](screenshots/06-dashboard.png)
+<img src="screenshots/06-dashboard.png" width="800" />
 
-El Dashboard es la pantalla central de operación. Se divide en dos paneles:
+The Dashboard is the central operations screen. It is divided into two panels:
 
-**Panel izquierdo — Lista de incidentes:**
+**Left panel — Incident list:**
 
-| Elemento | Descripción |
+| Element | Description |
 |---|---|
-| **Activos / Todos / Resueltos** | Filtros para ver solo lo que importa ahora |
-| Punto de color | Severidad del incidente (rojo = crítico, naranja = alto, amarillo = medio, verde = bajo) |
-| Badge de severidad | `Crítico`, `Alto`, `Medio`, `Bajo` |
-| Badge de estado | Estado actual del incidente en el ciclo de vida |
-| Badge **⚡ Aprobar** | El agente ya terminó su análisis y espera tu decisión |
-| Contador en el header | `253 activos · 2 críticos` — resumen en tiempo real |
+| **Active / All / Resolved** | Filters to see only what matters right now |
+| Color dot | Incident severity (red = critical, orange = high, yellow = medium, green = low) |
+| Severity badge | `Critical`, `High`, `Medium`, `Low` |
+| Status badge | Current lifecycle state of the incident |
+| **⚡ Approve** badge | The agent finished its analysis and is waiting for your decision |
+| Header counter | `253 active · 2 critical` — real-time summary |
 
-**Panel derecho — Detalle del incidente:**
-- Aparece al seleccionar cualquier incidente de la lista
-- Si no hay incidente seleccionado, muestra "Selecciona un incidente"
+**Right panel — Incident detail:**
+- Appears when you select an incident from the list
+- Shows "Select an incident" when nothing is selected
 
-> **Tip:** Usa el buscador (atajo `⌘K`) para encontrar incidentes por nombre, target o tipo sin hacer scroll.
+> **Tip:** Use the search bar (shortcut `⌘K`) to find incidents by name, target, or type without scrolling.
 
-> Los incidentes con badge **⚡ Aprobar** requieren tu atención inmediata — el agente está esperando tu decisión para ejecutar la corrección.
-
----
-
-## 4. Entender un incidente
-
-Al hacer clic en un incidente de la lista, el panel derecho muestra toda la información necesaria para tomar una decisión.
-
-### 4.1 Cabecera del incidente
-
-![Detalle del incidente](screenshots/07-detalle-incidente.png)
-
-La parte superior del panel muestra:
-
-1. **Título** del incidente y **recurso afectado** (target)
-2. **Badges de severidad y estado** — el color del estado cambia conforme el agente avanza
-3. **Barra de progreso** — muestra en qué paso del ciclo de vida está el incidente: `Detectado → Investigando → Analizado → Aprobación → Ejecutando → Verificando → Resuelto`
-4. **Botón "Exportar incidente"** — disponible en cualquier momento para descargar los datos del incidente
-5. **Fecha y hora** de creación del incidente
-
-### 4.2 Panel del Agente (pestaña Agente)
-
-El panel derecho muestra el análisis del agente IA:
-
-- **Identidad del agente** — qué especialista procesó el incidente (`Docker Agent`, `PostgreSQL Agent`, etc.) y su estado (`listo`)
-- **Tipo clasificado** — la categoría del incidente detectada por el LLM (`app_crash`, `oom`, `config_error`, etc.)
-- **Incidentes similares** — cuántos casos parecidos encontró en memoria histórica
-- **Tools usadas** — qué herramientas ejecutó el agente para recopilar evidencia (`docker_inspect`, `docker_logs`, `docker_stats`, etc.)
-- **Causa raíz** — el análisis detallado del agente explicando qué pasó y por qué
-- **Timeline de estados** — el progreso actual en el ciclo de vida del incidente
-
-### 4.3 Pestaña Métricas
-
-![Métricas del incidente](screenshots/08-metricas.png)
-
-Muestra las métricas del contenedor o base de datos afectada en el momento del incidente:
-- **Memoria**: uso actual vs. límite configurado, con barra de progreso (verde → amarillo → rojo)
-- **CPU**: porcentaje de uso
-- **Red**: tráfico de entrada y salida en KB/s
-- **Reinicios**: número de reinicios en la última hora
-
-> Si las métricas en tiempo real no están disponibles (Prometheus sin datos), Sentinel muestra un **snapshot histórico** tomado en el momento de la detección, identificado con la etiqueta "datos históricos".
+> Incidents with the **⚡ Approve** badge require your immediate attention — the agent is waiting for your decision to execute the fix.
 
 ---
 
-## 5. Aprobar, rechazar o posponer una acción
+## 4. Understanding an Incident
 
-Este es el momento más importante del flujo. Cuando el agente termina su análisis y propone una acción, aparece un banner prominente en el panel central.
+Clicking an incident in the list opens the full detail view in the right panel.
 
-![Banner de aprobación](screenshots/09-aprobacion.png)
+### 4.1 Incident Header
 
-### Qué muestra el banner:
+<img src="screenshots/07-detalle-incidente.png" width="800" />
 
-1. **"ACCIÓN PROPUESTA POR EL AGENTE"** — encabezado que indica que se requiere tu decisión
-2. **Comando exacto** en formato monospace — por ejemplo: `docker restart test-e2e-container`
-3. **Tres opciones de respuesta:**
+The top of the panel shows:
 
-| Botón | Qué hace |
+1. **Title** of the incident and **affected resource** (target)
+2. **Severity and status badges** — the status color changes as the agent progresses
+3. **Progress bar** — shows where the incident is in the lifecycle: `Detected → Investigating → Analyzed → Approval → Executing → Verifying → Resolved`
+4. **"Export incident" button** — available at any time to download incident data
+5. **Date and time** the incident was created
+
+### 4.2 Agent Panel (Agent tab)
+
+The right panel displays the AI agent's analysis:
+
+- **Agent identity** — which specialist handled the incident (`Docker Agent`, `PostgreSQL Agent`, etc.) and its status (`ready`)
+- **Classified type** — the incident category detected by the LLM (`app_crash`, `oom`, `config_error`, etc.)
+- **Similar incidents** — how many similar past cases were found in historical memory
+- **Tools used** — which tools the agent ran to gather evidence (`docker_inspect`, `docker_logs`, `docker_stats`, etc.)
+- **Root cause** — the agent's detailed analysis explaining what happened and why
+- **Status timeline** — the current progress in the incident lifecycle
+
+### 4.3 Metrics Tab
+
+<img src="screenshots/08-metricas.png" width="800" />
+
+Shows the metrics of the affected container or database at the time of the incident:
+- **Memory**: current usage vs. configured limit, with a color-coded progress bar (green → amber → red)
+- **CPU**: usage percentage
+- **Network**: inbound and outbound traffic in KB/s
+- **Restarts**: number of restarts in the last hour
+
+> If real-time metrics are unavailable (Prometheus has no data), Sentinel displays a **historical snapshot** taken at detection time, labeled "historical data".
+
+---
+
+## 5. Approving, Rejecting, or Postponing an Action
+
+This is the most critical moment in the workflow. When the agent finishes its analysis and proposes an action, a prominent banner appears in the center panel.
+
+<img src="screenshots/09-aprobacion.png" width="800" />
+
+**What the banner shows:**
+
+1. **"ACCIÓN PROPUESTA POR EL AGENTE"** — header indicating your decision is required
+2. **Exact command** in monospace format — for example: `docker restart test-e2e-container`
+3. **Three response options:**
+
+| Button | What it does |
 |---|---|
-| ✗ **Rechazar** | Descarta la acción. El incidente pasa a estado `failed`. Deberás intervenir manualmente. |
-| ⏱ **Posponer 30min** | Retrasa la ejecución 30 minutos. Útil si hay un cambio en curso. |
-| ✓ **Aprobar y ejecutar** | El sistema ejecuta el comando de inmediato y verifica el resultado. |
+| ✗ **Reject** | Discards the action. The incident moves to `failed` status. You will need to intervene manually. |
+| ⏱ **Postpone 30min** | Delays execution by 30 minutes. Useful if there is a change window in progress. |
+| ✓ **Approve and execute** | The system executes the command immediately and verifies the result. |
 
-> **Antes de aprobar:** lee el comando completo. Asegúrate de que el contenedor o recurso objetivo (`test-e2e-container`) es el correcto. Sentinel solo propone comandos de la lista blanca aprobada (`docker restart`, `docker logs`, `podman restart`, `kubectl rollout restart`, `pg_cancel_backend`, etc.) — nunca comandos destructivos.
+> **Before approving:** read the full command. Make sure the target container or resource (`test-e2e-container`) is correct. Sentinel only proposes commands from the approved whitelist (`docker restart`, `docker logs`, `podman restart`, `kubectl rollout restart`, `pg_cancel_backend`, etc.) — never destructive commands.
 
-> Al hacer clic en **"Aprobar y ejecutar"**, el estado cambia a `Ejecutando solución` y en segundos verás el resultado de la ejecución y si el servicio se recuperó.
-
----
-
-## 6. Crear un incidente manualmente
-
-Si detectas un problema que Prometheus aún no ha alertado, puedes crear un incidente manualmente.
-
-![Modal nuevo incidente](screenshots/10-nuevo-incidente.png)
-
-**Pasos:**
-1. Haz clic en el botón **"+ Nuevo"** en la parte superior del panel izquierdo.
-2. Completa el formulario:
-   - **Título** — describe brevemente qué está pasando (ej. `Servicio de pagos no responde`)
-   - **Tipo de recurso** — selecciona `Manual`, `Contenedor` o `Base de datos`
-   - **Recurso** — el nombre exacto del contenedor o servicio afectado (ej. `nginx-prod`, `api-gateway`)
-   - **Severidad** — `Crítico`, `Alto`, `Medio` o `Bajo`
-   - **Descripción / Contexto** — (opcional) pega logs relevantes o describe el comportamiento observado
-3. Haz clic en **"Crear incidente"**.
-
-> El agente IA comenzará a analizar el incidente automáticamente en segundos. Verás el estado cambiar de `Detectado` a `Investigando` en tiempo real.
+> After clicking **"Approve and execute"**, the status changes to `Executing solution` and within seconds you will see the execution result and whether the service recovered.
 
 ---
 
-## 7. Runbooks e incidentes similares
+## 6. Creating an Incident Manually
 
-La pestaña **Runbooks** del panel derecho muestra el conocimiento histórico relevante para el incidente actual.
+If you detect a problem that Prometheus has not yet alerted on, you can create an incident manually.
 
-![Runbooks](screenshots/11-runbooks.png)
+<img src="screenshots/10-nuevo-incidente.png" width="480" />
 
-**Runbooks relevantes:**
-- El agente busca en ChromaDB los runbooks más similares al tipo de incidente detectado
-- Cada runbook muestra: nombre, tipo, señales en logs a buscar y pasos de resolución
-- Puedes buscar runbooks adicionales usando el buscador integrado en la pestaña
+**Steps:**
+1. Click the **"+ Nuevo"** (New) button at the top of the left panel.
+2. Fill in the form:
+   - **Title** — briefly describe what is happening (e.g. `Payment service not responding`)
+   - **Resource type** — select `Manual`, `Container`, or `Database`
+   - **Resource** — the exact name of the affected container or service (e.g. `nginx-prod`, `api-gateway`)
+   - **Severity** — `Critical`, `High`, `Medium`, or `Low`
+   - **Description / Context** — (optional) paste relevant logs or describe the observed behavior
+3. Click **"Crear incidente"** (Create incident).
 
-**Incidentes similares:**
-- Debajo de los runbooks aparecen casos históricos con el mismo patrón de fallo
-- Muestran qué solución se aplicó y si fue exitosa
-- Útil para confirmar que la acción propuesta por el agente coincide con lo que funcionó antes
-
-> La pestaña **Historial** muestra el timeline completo de todos los cambios de estado del incidente con timestamps exactos.
-
----
-
-## 8. Exportar el post-mortem
-
-Cuando un incidente llega a estado **Resuelto**, Sentinel genera automáticamente un documento de post-mortem.
-
-**Para exportarlo:**
-1. Selecciona el incidente resuelto de la lista (filtra por la pestaña **Resueltos**).
-2. En el panel derecho, haz clic en la pestaña **Post-Mortem**.
-3. Revisa el contenido generado — puedes editarlo directamente en el editor de texto.
-4. Haz clic en **"Exportar .md"** para descargar el documento en formato Markdown.
-5. Opcionalmente haz clic en **"Guardar"** para conservar los cambios en el sistema.
-
-> El post-mortem incluye: causa raíz identificada, evidencia recopilada, acción ejecutada, resultado de la verificación y MTTR (tiempo de resolución).
-
-> También puedes exportar cualquier incidente (resuelto o no) haciendo clic en **"Exportar incidente"** en la cabecera del panel — esto descarga los datos crudos en formato JSON o Markdown.
+> The AI agent will automatically start analyzing the incident within seconds. You will see the status change from `Detected` to `Investigating` in real time.
 
 ---
 
-## 9. Referencia rápida
+## 7. Runbooks & Similar Incidents
 
-### Estados del incidente
+The **Runbooks** tab in the right panel shows relevant historical knowledge for the current incident.
 
-| Estado | Color | Significado |
+<img src="screenshots/11-runbooks.png" width="800" />
+
+**Relevant runbooks:**
+- The agent searches ChromaDB for the runbooks most similar to the detected incident type
+- Each runbook shows: name, type, log signals to look for, and resolution steps
+- You can search for additional runbooks using the integrated search in the tab
+
+**Similar incidents:**
+- Below the runbooks, historical cases with the same failure pattern are displayed
+- They show which solution was applied and whether it was successful
+- Useful for confirming that the agent's proposed action matches what worked in the past
+
+> The **History** tab shows the complete timeline of all status changes for the incident with exact timestamps.
+
+---
+
+## 8. Exporting the Post-Mortem
+
+When an incident reaches **Resolved** status, Sentinel automatically generates a post-mortem document.
+
+**To export it:**
+1. Select the resolved incident from the list (filter by the **Resolved** tab).
+2. In the right panel, click the **Post-Mortem** tab.
+3. Review the generated content — you can edit it directly in the text editor.
+4. Click **"Export .md"** to download the document in Markdown format.
+5. Optionally click **"Save"** to keep the changes in the system.
+
+> The post-mortem includes: identified root cause, collected evidence, executed action, verification result, and MTTR (resolution time).
+
+> You can also export any incident (resolved or not) by clicking **"Export incident"** in the panel header — this downloads the raw data in JSON or Markdown format.
+
+---
+
+## 9. Quick Reference
+
+### Incident Statuses
+
+| Status | Color | Meaning |
 |---|---|---|
-| `detected` | Azul | Sentinel recibió la alerta |
-| `investigating` | Púrpura | El agente está recopilando evidencia |
-| `analyzed` | Ámbar | El análisis está completo |
-| `awaiting_approval` | Cian | El agente espera tu aprobación para ejecutar |
-| `executing_solution` | Índigo | El comando está siendo ejecutado |
-| `verifying` | Verde azulado | Sentinel verifica que el servicio se recuperó |
-| `resolved` | Esmeralda | El servicio está operativo y el incidente cerrado |
-| `failed` | Rojo | La acción falló o fue rechazada |
+| `detected` | Blue | Sentinel received the alert |
+| `investigating` | Purple | The agent is collecting evidence |
+| `analyzed` | Amber | Analysis is complete |
+| `awaiting_approval` | Cyan | The agent is waiting for your approval to execute |
+| `executing_solution` | Indigo | The command is being executed |
+| `verifying` | Teal | Sentinel verifies the service recovered |
+| `resolved` | Emerald | Service is operational and the incident is closed |
+| `failed` | Red | The action failed or was rejected |
 
-### Severidades
+### Severity Levels
 
-| Nivel | Color | Cuándo usarlo |
+| Level | Color | When to use |
 |---|---|---|
-| `critical` | Rojo | Servicio de producción completamente caído |
-| `high` | Naranja | Degradación severa que afecta a usuarios |
-| `medium` | Amarillo | Problema detectado sin impacto inmediato al usuario |
-| `low` | Verde | Alerta preventiva o incidente menor |
+| `critical` | Red | Production service is completely down |
+| `high` | Orange | Severe degradation affecting users |
+| `medium` | Yellow | Issue detected with no immediate user impact |
+| `low` | Green | Preventive alert or minor incident |
 
-### Acciones disponibles para el agente
+### Available Agent Actions
 
-| Runtime | Acciones permitidas |
+| Runtime | Allowed actions |
 |---|---|
-| Docker | `docker restart <contenedor>`, `docker logs <contenedor>` |
-| Podman | `podman restart <contenedor>`, `podman logs <contenedor>` |
-| Kubernetes | `kubectl rollout restart deployment/<nombre>`, `kubectl delete pod <nombre>`, `kubectl scale deployment/<nombre> --replicas=N` |
+| Docker | `docker restart <container>`, `docker logs <container>` |
+| Podman | `podman restart <container>`, `podman logs <container>` |
+| Kubernetes | `kubectl rollout restart deployment/<name>`, `kubectl delete pod <name>`, `kubectl scale deployment/<name> --replicas=N` |
 | PostgreSQL | `pg_cancel_backend <db>`, `pg_terminate_backend <db>`, `pg_stat_activity <db>` |
 
-> Sentinel nunca ejecutará comandos fuera de esta lista. Los guardrails del sistema bloquean cualquier acción no autorizada antes de que llegue a tu pantalla de aprobación.
+> Sentinel will never execute commands outside this list. The system's guardrails block any unauthorized action before it reaches your approval screen.
 
 ---
 
-*Manual generado para Sentinel v2 — Sprint 3 · Cliente: SoftServe*
+*Sentinel v2 User Manual — Sprint 3 · Client: SoftServe*
