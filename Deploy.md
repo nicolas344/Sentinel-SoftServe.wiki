@@ -7,6 +7,8 @@ Sentinel is deployed on **Render** using two separate services: a Python backend
 - **Backend API:** https://sentinel-softserve.onrender.com
 
 ---
+<img width="1461" height="788" alt="image" src="https://github.com/user-attachments/assets/9f4ae8bc-25d5-4184-9a55-14c0f01a343c" />
+
 
 ## Architecture
 
