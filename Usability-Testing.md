@@ -242,8 +242,3 @@ Presented in Sprint 3 retrospective.
 - [ ] Signed consent forms
 
 ---
-
-## Reference
-
-Full document available at:
-docs/sprint2-pruebas/03-protocolo-pruebas-usabilidad.md
