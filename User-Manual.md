@@ -164,7 +164,8 @@ The right panel displays the AI agent's analysis:
 
 ### 4.3 Metrics Tab
 
-<img src="https://github.com/user-attachments/assets/03809983-5050-47ea-9c54-743a2a2fe702" alt="2026-05-20_09-23-16" width="750" />
+<img src="https://github.com/user-attachments/assets/68228a2b-e9fc-48d5-9038-26c5f80b9965" alt="image" width="750" />
+
 
 Shows the metrics of the affected container or database at the time of the incident:
 - **Memory**: current usage vs. configured limit, with a color-coded progress bar (green → amber → red)
@@ -180,7 +181,7 @@ Shows the metrics of the affected container or database at the time of the incid
 
 This is the most critical moment in the workflow. When the agent finishes its analysis and proposes an action, a prominent banner appears in the center panel.
 
-<img src="https://github.com/user-attachments/assets/14a78e9f-0622-4af0-b521-95528d9b00bb" alt="image" width="420" />
+<img src="https://github.com/user-attachments/assets/03809983-5050-47ea-9c54-743a2a2fe702" alt="2026-05-20_09-23-16" width="750" />
 
 **What the banner shows:**
 
@@ -202,9 +203,11 @@ This is the most critical moment in the workflow. When the agent finishes its an
 
 ## 6. Creating an Incident Manually
 
+<img src="https://github.com/user-attachments/assets/14a78e9f-0622-4af0-b521-95528d9b00bb" alt="image" width="420" />
+
+
 If you detect a problem that Prometheus has not yet alerted on, you can create an incident manually.
 
-<img src="https://github.com/user-attachments/assets/9c044303-2945-4401-97d8-1448fcd67b49" alt="image" width="420" />
 
 **Steps:**
 1. Click the **"+ Nuevo"** (New) button at the top of the left panel.
@@ -222,9 +225,10 @@ If you detect a problem that Prometheus has not yet alerted on, you can create a
 
 ## 7. Runbooks & Similar Incidents
 
+<img src="https://github.com/user-attachments/assets/9c044303-2945-4401-97d8-1448fcd67b49" alt="image" width="420" />
+
 The **Runbooks** tab in the right panel shows relevant historical knowledge for the current incident.
 
-<img src="https://github.com/user-attachments/assets/c381af57-4266-4aba-9c1b-9ddc6e66bd01" alt="image" width="750" />
 
 **Relevant runbooks:**
 - The agent searches ChromaDB for the runbooks most similar to the detected incident type
@@ -241,6 +245,8 @@ The **Runbooks** tab in the right panel shows relevant historical knowledge for 
 ---
 
 ## 8. Exporting the Post-Mortem
+
+<img src="https://github.com/user-attachments/assets/c381af57-4266-4aba-9c1b-9ddc6e66bd01" alt="image" width="750" />
 
 When an incident reaches **Resolved** status, Sentinel automatically generates a post-mortem document.
 
